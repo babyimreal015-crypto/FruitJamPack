@@ -1,0 +1,58 @@
+# Unity generated folders (KHÔNG đẩy lên GitHub)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/.utmp/
+/.plastic/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+
+# IDE & Project build files
+/.vs/
+/.vscode/
+/.idea/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# FMOD & Unity logs/cache
+fmod_editor.log
+*.log
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+
+# Build artifacts (nộp APK qua Google Drive/Releases, không nhét vào Git)
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Local workspace / agent tooling (không cần đưa lên repo nộp bài)
+/.agents/
+/skills-lock.json
+/ignore.conf
+/prototypes/
+
+# OS junk
+.DS_Store
+Thumbs.db

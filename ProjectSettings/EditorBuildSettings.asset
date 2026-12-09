@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/LoadingStart.unity
+    guid: 8b0343e41fcf9d844b8c84628844d0dc
+  - enabled: 1
+    path: Assets/Scenes/JamPackTutorial.unity
+    guid: 9b1cb37a47d003442929ec20bcf8f1db
+  - enabled: 1
+    path: Assets/Scenes/Home.unity
+    guid: 8acfd1a131248c44e93ad3220c0cda8f
+  - enabled: 1
+    path: Assets/Scenes/JamPackGameplay.unity
+    guid: a7c45e9183b24d188e3f65c91a20b422
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

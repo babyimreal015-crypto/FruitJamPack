@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 63de909560de4d84ab409550ed89840a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8498380871644898181
+    second: count-badge-empty 1_0
+  - first:
+      213: 3972398891993860553
+    second: count-badge-empty 1_1
+  - first:
+      213: -4070570538203336887
+    second: count-badge-empty 1_2
+  - first:
+      213: 6783828353201722752
+    second: count-badge-empty 1_3
+  - first:
+      213: -2606118366376902876
+    second: count-badge-empty 1_4
+  - first:
+      213: -6339447614462761426
+    second: count-badge-empty 1_5
+  - first:
+      213: 3451950924712855970
+    second: count-badge-empty 1_6
+  - first:
+      213: -8672055795165912799
+    second: count-badge-empty 1_7
+  - first:
+      213: -7043467309332086911
+    second: count-badge-empty 1_8
+  - first:
+      213: 2367922594496392132
+    second: count-badge-empty 1_9
+  - first:
+      213: 5732602778721342147
+    second: count-badge-empty 1_10
+  - first:
+      213: 1242693008219178639
+    second: count-badge-empty 1_11
+  - first:
+      213: -754599309533899430
+    second: count-badge-empty 1_12
+  - first:
+      213: 3906498487644810035
+    second: count-badge-empty 1_13
+  - first:
+      213: 1661967058354630214
+    second: count-badge-empty 1_14
+  - first:
+      213: 263109070788198083
+    second: count-badge-empty 1_15
+  - first:
+      213: 439779274863610722
+    second: count-badge-empty 1_16
+  - first:
+      213: 392007365713172237
+    second: count-badge-empty 1_17
+  - first:
+      213: -5479350728655472540
+    second: count-badge-empty 1_18
+  - first:
+      213: 1842195720422747643
+    second: count-badge-empty 1_19
+  - first:
+      213: -3123278880514918091
+    second: count-badge-empty 1_20
+  - first:
+      213: 1602126178442634922
+    second: count-badge-empty 1_21
+  - first:
+      213: 5552081922922754770
+    second: count-badge-empty 1_22
+  - first:
+      213: -2413904843894875927
+    second: count-badge-empty 1_23
+  - first:
+      213: -870441235126575903
+    second: count-badge-empty 1_24
+  - first:
+      213: -8737309502551096851
+    second: count-badge-empty 1_25
+  - first:
+      213: -4663215886102152875
+    second: count-badge-empty 1_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: count-badge-empty 1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5836e5c506050f570800000000000000
+      internalID: 8498380871644898181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_1
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1219
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9037fdebbc02730800000000000000
+      internalID: 3972398891993860553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_2
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1223
+        width: 39
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f283d89ad6287c0800000000000000
+      internalID: -4070570538203336887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_3
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1211
+        width: 36
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 085dfc9e1fff42e50800000000000000
+      internalID: 6783828353201722752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_4
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 1223
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42fbb71572535dbd0800000000000000
+      internalID: -2606118366376902876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_5
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1221
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26efb38bf1c508a0800000000000000
+      internalID: -6339447614462761426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_6
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 1064
+        width: 27
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a94799a31bc7ef20800000000000000
+      internalID: 3451950924712855970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_7
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 1074
+        width: 8
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121a4c8633ba6a780800000000000000
+      internalID: -8672055795165912799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_8
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 855
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f3f20dcc3904e90800000000000000
+      internalID: -7043467309332086911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_9
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 813
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb249ccd0d8cd020800000000000000
+      internalID: 2367922594496392132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 690
+        width: 7
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c25a18cadb4e8f40800000000000000
+      internalID: 5732602778721342147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_11
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 721
+        width: 21
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8604c7f4beee3110800000000000000
+      internalID: 1242693008219178639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_12
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 741
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a551a7f0def1785f0800000000000000
+      internalID: -754599309533899430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_13
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 738
+        width: 8
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b6baf4daba63630800000000000000
+      internalID: 3906498487644810035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_14
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 726
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64ee0adeb3e701710800000000000000
+      internalID: 1661967058354630214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 610
+        width: 5
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce738d4e40c6a300800000000000000
+      internalID: 263109070788198083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_16
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 588
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b03d1abe86a1600800000000000000
+      internalID: 439779274863610722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_17
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 551
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d079ba64f90b07500800000000000000
+      internalID: 392007365713172237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_18
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 489
+        width: 21
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46876ba0b8f65f3b0800000000000000
+      internalID: -5479350728655472540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_19
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 361
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfdea825f3bc09910800000000000000
+      internalID: 1842195720422747643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_20
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 359
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539bd60f762e7a4d0800000000000000
+      internalID: -3123278880514918091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_21
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 0
+        width: 55
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa66d675545eb3610800000000000000
+      internalID: 1602126178442634922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_22
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 5
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d2bdabb715fc0d40800000000000000
+      internalID: 5552081922922754770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_23
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 9
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e81d0a7556108ed0800000000000000
+      internalID: -2413904843894875927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_24
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 0
+        width: 45
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec9d66fe429be3f0800000000000000
+      internalID: -870441235126575903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_25
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 69
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de10cc7bc47deb680800000000000000
+      internalID: -8737309502551096851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: count-badge-empty 1_26
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 11
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5593cedbbdde84fb0800000000000000
+      internalID: -4663215886102152875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      count-badge-empty 1_0: 8498380871644898181
+      count-badge-empty 1_1: 3972398891993860553
+      count-badge-empty 1_10: 5732602778721342147
+      count-badge-empty 1_11: 1242693008219178639
+      count-badge-empty 1_12: -754599309533899430
+      count-badge-empty 1_13: 3906498487644810035
+      count-badge-empty 1_14: 1661967058354630214
+      count-badge-empty 1_15: 263109070788198083
+      count-badge-empty 1_16: 439779274863610722
+      count-badge-empty 1_17: 392007365713172237
+      count-badge-empty 1_18: -5479350728655472540
+      count-badge-empty 1_19: 1842195720422747643
+      count-badge-empty 1_2: -4070570538203336887
+      count-badge-empty 1_20: -3123278880514918091
+      count-badge-empty 1_21: 1602126178442634922
+      count-badge-empty 1_22: 5552081922922754770
+      count-badge-empty 1_23: -2413904843894875927
+      count-badge-empty 1_24: -870441235126575903
+      count-badge-empty 1_25: -8737309502551096851
+      count-badge-empty 1_26: -4663215886102152875
+      count-badge-empty 1_3: 6783828353201722752
+      count-badge-empty 1_4: -2606118366376902876
+      count-badge-empty 1_5: -6339447614462761426
+      count-badge-empty 1_6: 3451950924712855970
+      count-badge-empty 1_7: -8672055795165912799
+      count-badge-empty 1_8: -7043467309332086911
+      count-badge-empty 1_9: 2367922594496392132
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

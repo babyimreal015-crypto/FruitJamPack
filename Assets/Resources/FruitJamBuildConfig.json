@@ -1,0 +1,12 @@
+﻿{
+    "startShuffleCount": 5,
+    "startBroomCount": 5,
+    "startSwapCount": 5,
+    "startCoins": 120,
+    "enableApkDevTool": true,
+    "showFloatingDevButton": false,
+    "targetFrameRate": 60,
+    "preventScreenSleep": true,
+    "disableMultiTouch": true,
+    "lockPortraitOnMobile": true
+}

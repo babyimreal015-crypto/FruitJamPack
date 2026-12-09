@@ -1,0 +1,252 @@
+fileFormatVersion: 2
+guid: 793c162ce6bc1d1408bb79ca80b4264a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8892274039746705669
+    second: khungavatar_0
+  - first:
+      213: -7094156226234927504
+    second: khungavatar_1
+  - first:
+      213: 5609006351633896312
+    second: khungavatar_2
+  - first:
+      213: 1287811937984309382
+    second: khungavatar_3
+  - first:
+      213: 4108181862672556736
+    second: khungavatar_4
+  - first:
+      213: -5212165291567763868
+    second: khungavatar_5
+  - first:
+      213: -2788137403318760535
+    second: khungavatar_6
+  - first:
+      213: 5755919621646470573
+    second: khungavatar_7
+  - first:
+      213: -6592024679569132556
+    second: khungavatar_8
+  - first:
+      213: -2090995193585722994
+    second: khungavatar_9
+  - first:
+      213: 1048235714326901750
+    second: khungavatar_10
+  - first:
+      213: -5354285473103445064
+    second: khungavatar_11
+  - first:
+      213: 2963172821849853812
+    second: khungavatar_12
+  - first:
+      213: 7225729896409447328
+    second: khungavatar_13
+  - first:
+      213: 7536192789197887955
+    second: khungavatar_14
+  - first:
+      213: 2912127051508979379
+    second: khungavatar_15
+  - first:
+      213: -8595769090832170714
+    second: khungavatar_16
+  - first:
+      213: -5107321301438512765
+    second: khungavatar_17
+  - first:
+      213: 491125778755293151
+    second: khungavatar_18
+  - first:
+      213: 5878653651581740340
+    second: khungavatar_19
+  - first:
+      213: 4275605716966397618
+    second: khungavatar_20
+  - first:
+      213: 1028230100474689207
+    second: khungavatar_21
+  - first:
+      213: 3188602206449214399
+    second: khungavatar_22
+  - first:
+      213: -1396612014143378479
+    second: khungavatar_23
+  - first:
+      213: 8895845740695980773
+    second: khungavatar_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: khungavatar_0
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 87
+        width: 1101
+        height: 1102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf64877cfdb489480800000000000000
+      internalID: -8892274039746705669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: be4cc08ed62aa9748ac517a8a1d4ab01
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      khungavatar_0: -8892274039746705669
+      khungavatar_1: -7094156226234927504
+      khungavatar_10: 1048235714326901750
+      khungavatar_11: -5354285473103445064
+      khungavatar_12: 2963172821849853812
+      khungavatar_13: 7225729896409447328
+      khungavatar_14: 7536192789197887955
+      khungavatar_15: 2912127051508979379
+      khungavatar_16: -8595769090832170714
+      khungavatar_17: -5107321301438512765
+      khungavatar_18: 491125778755293151
+      khungavatar_19: 5878653651581740340
+      khungavatar_2: 5609006351633896312
+      khungavatar_20: 4275605716966397618
+      khungavatar_21: 1028230100474689207
+      khungavatar_22: 3188602206449214399
+      khungavatar_23: -1396612014143378479
+      khungavatar_24: 8895845740695980773
+      khungavatar_3: 1287811937984309382
+      khungavatar_4: 4108181862672556736
+      khungavatar_5: -5212165291567763868
+      khungavatar_6: -2788137403318760535
+      khungavatar_7: 5755919621646470573
+      khungavatar_8: -6592024679569132556
+      khungavatar_9: -2090995193585722994
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

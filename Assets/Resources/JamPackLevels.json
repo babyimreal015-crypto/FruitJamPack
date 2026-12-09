@@ -1,0 +1,4291 @@
+{
+  "schemaVersion": 8,
+  "note": "Moi muc tieu (PicnicBaskets, FlavorJars, StampedTiles) deu tinh -1 cho moi lan dong du 1 gio 6 hu. Anh Sprite lay tu dong tu SpriteCatalog_Hierarchy trong Scene.",
+  "levels": [
+    {
+      "levelNumber": 1,
+      "titleVi": "Màn 1 · Tiệm Mứt Nắng Mai",
+      "difficultyTag": "Normal",
+      "rewardCoins": 50,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi"
+      ],
+      "dominoChance": 0,
+      "mixChaos": 0.1,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [],
+      "stampedCells": [],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Orange"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Kiwi",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": [
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Orange",
+            "Orange",
+            "Orange"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Kiwi",
+            "Kiwi",
+            "Strawberry"
+          ],
+          "secondaryJars": []
+        }
+      ]
+    },
+    {
+      "levelNumber": 2,
+      "titleVi": "Màn 2 · Mùa Việt Quất Chín",
+      "difficultyTag": "Normal",
+      "rewardCoins": 50,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0,
+      "mixChaos": 0.15,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [],
+      "stampedCells": [],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": [
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Blueberry",
+            "Blueberry",
+            "Blueberry"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ],
+          "secondaryJars": []
+        }
+      ]
+    },
+    {
+      "levelNumber": 3,
+      "titleVi": "Màn 3 · Nhịp Đóng Giỏ Nhanh",
+      "difficultyTag": "Normal",
+      "rewardCoins": 55,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0,
+      "mixChaos": 0.2,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 4
+        }
+      ],
+      "crateCells": [],
+      "stampedCells": [],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": [
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Orange",
+            "Orange",
+            "Orange"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Blueberry",
+            "Blueberry",
+            "Kiwi"
+          ],
+          "secondaryJars": []
+        }
+      ]
+    },
+    {
+      "levelNumber": 4,
+      "titleVi": "Màn 4 · Nhịp Quầy Bận Rộn",
+      "difficultyTag": "Medium",
+      "rewardCoins": 55,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0,
+      "mixChaos": 0.28,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 1
+        }
+      ],
+      "crateCells": [],
+      "stampedCells": [],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 0,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 5,
+      "titleVi": "Màn 5 · Hộp Quà Chắn Bàn",
+      "difficultyTag": "Hard",
+      "rewardCoins": 75,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0,
+      "mixChaos": 0.42,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 1
+        },
+        {
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "stampedCells": [],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": [
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Kiwi",
+            "Kiwi",
+            "Orange"
+          ],
+          "secondaryJars": []
+        }
+      ]
+    },
+    {
+      "levelNumber": 6,
+      "titleVi": "Màn 6 · Góc Bàn Thong Thả",
+      "difficultyTag": "Breather",
+      "rewardCoins": 55,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0,
+      "mixChaos": 0.15,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 4
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "stampedCells": [],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 0,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 7,
+      "titleVi": "Màn 7 · Hai Góc Khăn Caro",
+      "difficultyTag": "Normal",
+      "rewardCoins": 60,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0,
+      "mixChaos": 0.28,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 0
+        },
+        {
+          "col": 3,
+          "row": 3
+        }
+      ],
+      "stampedCells": [],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 1,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 8,
+      "titleVi": "Màn 8 · Lát Dâu Chỉ Định",
+      "difficultyTag": "Medium",
+      "rewardCoins": 65,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0,
+      "mixChaos": 0.28,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 4
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Strawberry"
+        }
+      ],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": [
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ],
+          "secondaryJars": []
+        }
+      ]
+    },
+    {
+      "levelNumber": 9,
+      "titleVi": "Màn 9 · Lát Kiwi Quanh Hộp",
+      "difficultyTag": "Medium",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0,
+      "mixChaos": 0.38,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "requiredFlavor": "Kiwi"
+        }
+      ],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": [
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Kiwi",
+            "Kiwi",
+            "Kiwi"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Blueberry",
+            "Blueberry",
+            "Kiwi"
+          ],
+          "secondaryJars": []
+        }
+      ]
+    },
+    {
+      "levelNumber": 10,
+      "titleVi": "Màn 10 · Khay Đôi Dọc & Hương Nho",
+      "difficultyTag": "Hard",
+      "rewardCoins": 100,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.2,
+      "mixChaos": 0.5,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 3
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Grape",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 1
+        },
+        {
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "requiredFlavor": "Grape"
+        }
+      ],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Grape"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Grape"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": [
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Grape",
+            "Grape",
+            "Grape"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "DominoV2x1",
+          "primaryJars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ],
+          "secondaryJars": [
+            "Grape",
+            "Grape",
+            "Strawberry"
+          ]
+        }
+      ]
+    },
+    {
+      "levelNumber": 11,
+      "titleVi": "Màn 11 · Buổi Sáng Hương Cam",
+      "difficultyTag": "Breather",
+      "rewardCoins": 60,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0.1,
+      "mixChaos": 0.2,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 4
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Orange"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 12,
+      "titleVi": "Màn 12 · Khay Đậy Nắp Buộc Nơ",
+      "difficultyTag": "Normal",
+      "rewardCoins": 65,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.14,
+      "mixChaos": 0.28,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 5
+        }
+      ],
+      "crateCells": [],
+      "stampedCells": [],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 1
+        },
+        {
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Grape"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Orange"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": [
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Orange",
+            "Orange",
+            "Orange"
+          ],
+          "secondaryJars": []
+        },
+        {
+          "shape": "Single1x1",
+          "primaryJars": [
+            "Strawberry",
+            "Strawberry",
+            "Grape"
+          ],
+          "secondaryJars": []
+        }
+      ]
+    },
+    {
+      "levelNumber": 13,
+      "titleVi": "Màn 13 · Mở Nắp Vào Lát Dâu",
+      "difficultyTag": "Medium",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.16,
+      "mixChaos": 0.38,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Strawberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Grape"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 14,
+      "titleVi": "Màn 14 · Góc Quầy Việt Quất",
+      "difficultyTag": "Medium",
+      "rewardCoins": 75,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.18,
+      "mixChaos": 0.42,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 5
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Blueberry",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 0
+        },
+        {
+          "col": 3,
+          "row": 3
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "requiredFlavor": "Blueberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Orange"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 15,
+      "titleVi": "Màn 15 · Bức Tường Hộp Quà",
+      "difficultyTag": "Hard",
+      "rewardCoins": 100,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.2,
+      "mixChaos": 0.52,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 1
+        },
+        {
+          "col": 1,
+          "row": 1
+        },
+        {
+          "col": 2,
+          "row": 1
+        },
+        {
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "stampedCells": [],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 16,
+      "titleVi": "Màn 16 · Thư Thả Giữa Phiên",
+      "difficultyTag": "Breather",
+      "rewardCoins": 60,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry"
+      ],
+      "dominoChance": 0.1,
+      "mixChaos": 0.2,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 5
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 0
+        },
+        {
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "stampedCells": [],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 17,
+      "titleVi": "Màn 17 · Tam Giác Vườn Cam",
+      "difficultyTag": "Normal",
+      "rewardCoins": 65,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.15,
+      "mixChaos": 0.35,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 0
+        },
+        {
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Orange"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Grape"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 18,
+      "titleVi": "Màn 18 · Hàng Chéo Lát Kiwi",
+      "difficultyTag": "Medium",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.2,
+      "mixChaos": 0.45,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 6
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Kiwi",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 0
+        },
+        {
+          "col": 3,
+          "row": 3
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 0,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 3,
+          "row": 0,
+          "requiredFlavor": "Kiwi"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 19,
+      "titleVi": "Màn 19 · Ngã Tư Việt Quất",
+      "difficultyTag": "Hard",
+      "rewardCoins": 80,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.22,
+      "mixChaos": 0.55,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 3
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Blueberry",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 1
+        },
+        {
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 3,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 3,
+          "row": 3,
+          "requiredFlavor": "Blueberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 2,
+          "row": 1
+        },
+        {
+          "col": 3,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 20,
+      "titleVi": "Màn 20 · Đại Tiệc Mứt Dứa",
+      "difficultyTag": "SuperHard",
+      "rewardCoins": 120,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.24,
+      "mixChaos": 0.68,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Pineapple",
+          "targetCount": 4
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Pineapple",
+          "targetCount": 4
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 1
+        },
+        {
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 0,
+          "row": 0,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 3,
+          "row": 3,
+          "requiredFlavor": "Pineapple"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 2,
+          "row": 1
+        },
+        {
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Pineapple"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 21,
+      "titleVi": "Màn 21 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Breather",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.14,
+      "mixChaos": 0.25,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 5
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 3
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 2,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 22,
+      "titleVi": "Màn 22 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Normal",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.192,
+      "mixChaos": 0.454,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Grape",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 2,
+          "row": 1
+        },
+        {
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 3,
+          "row": 3,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "requiredFlavor": "Grape"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 0,
+          "row": 0,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 23,
+      "titleVi": "Màn 23 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Medium",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.218,
+      "mixChaos": 0.541,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 6
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Pineapple",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 3,
+          "row": 3
+        },
+        {
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 0,
+          "row": 1,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 0,
+          "row": 0,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Pineapple"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 0,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 0,
+          "row": 3,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 24,
+      "titleVi": "Màn 24 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Hard",
+      "rewardCoins": 90,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.244,
+      "mixChaos": 0.628,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Strawberry",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 1
+        },
+        {
+          "col": 3,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 0,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Strawberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 1
+        },
+        {
+          "col": 0,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 25,
+      "titleVi": "Màn 25 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Hard",
+      "rewardCoins": 90,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.27,
+      "mixChaos": 0.715,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 4
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 2
+        },
+        {
+          "col": 1,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 3,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 0,
+          "row": 3,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 2,
+          "row": 3
+        },
+        {
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 2,
+          "row": 3,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 26,
+      "titleVi": "Màn 26 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Breather",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.14,
+      "mixChaos": 0.25,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 5
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 3,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 27,
+      "titleVi": "Màn 27 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Normal",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.222,
+      "mixChaos": 0.489,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Pineapple",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Blueberry",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 2,
+          "row": 2
+        },
+        {
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 3,
+          "row": 0,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Blueberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 3,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 28,
+      "titleVi": "Màn 28 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Medium",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.248,
+      "mixChaos": 0.576,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 7
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Grape",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 0
+        },
+        {
+          "col": 3,
+          "row": 3
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 0,
+          "row": 3,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "requiredFlavor": "Grape"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 0,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 29,
+      "titleVi": "Màn 29 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Hard",
+      "rewardCoins": 90,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.274,
+      "mixChaos": 0.663,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Pineapple",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Pineapple",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 3
+        },
+        {
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 0,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 0,
+          "row": 0,
+          "requiredFlavor": "Pineapple"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 2
+        },
+        {
+          "col": 0,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 2,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 30,
+      "titleVi": "Màn 30 · Quầy Mứt Thủ Công",
+      "difficultyTag": "SuperHard",
+      "rewardCoins": 130,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.3,
+      "mixChaos": 0.75,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Strawberry",
+          "targetCount": 5
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 3,
+          "row": 1
+        },
+        {
+          "col": 0,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 3,
+          "row": 0,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "requiredFlavor": "Strawberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 0
+        },
+        {
+          "col": 2,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 0,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 31,
+      "titleVi": "Màn 31 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Breather",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.14,
+      "mixChaos": 0.25,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 6
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 2,
+          "row": 3
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 3,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 2,
+          "row": 0,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 32,
+      "titleVi": "Màn 32 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Normal",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.252,
+      "mixChaos": 0.524,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 1
+        },
+        {
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 2,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "requiredFlavor": "Kiwi"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 33,
+      "titleVi": "Màn 33 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Medium",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.278,
+      "mixChaos": 0.611,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 8
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Blueberry",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 2
+        },
+        {
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 3,
+          "row": 0,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Blueberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 3,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 34,
+      "titleVi": "Màn 34 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Hard",
+      "rewardCoins": 90,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.304,
+      "mixChaos": 0.698,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Grape",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 3,
+          "row": 0
+        },
+        {
+          "col": 0,
+          "row": 3
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Grape"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 0,
+          "row": 1
+        },
+        {
+          "col": 3,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 0,
+          "row": 1,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 35,
+      "titleVi": "Màn 35 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Hard",
+      "rewardCoins": 90,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.33,
+      "mixChaos": 0.785,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Pineapple",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 3
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Pineapple",
+          "targetCount": 4
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 3,
+          "row": 2
+        },
+        {
+          "col": 0,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 3,
+          "row": 0,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Pineapple"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 0
+        },
+        {
+          "col": 2,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 0,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 36,
+      "titleVi": "Màn 36 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Breather",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.14,
+      "mixChaos": 0.25,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 6
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 3,
+          "row": 0,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 2,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 2,
+          "row": 3,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 37,
+      "titleVi": "Màn 37 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Normal",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.282,
+      "mixChaos": 0.559,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 3
+        },
+        {
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 38,
+      "titleVi": "Màn 38 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Medium",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.308,
+      "mixChaos": 0.646,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 9
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Kiwi",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 2,
+          "row": 1
+        },
+        {
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 3,
+          "row": 3,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "requiredFlavor": "Kiwi"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 0,
+          "row": 0,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 39,
+      "titleVi": "Màn 39 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Hard",
+      "rewardCoins": 90,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.334,
+      "mixChaos": 0.733,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Pineapple",
+          "targetCount": 3
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Blueberry",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 3,
+          "row": 3
+        },
+        {
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 3,
+          "row": 2,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "requiredFlavor": "Blueberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 0,
+          "row": 3
+        },
+        {
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 0,
+          "row": 3,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 40,
+      "titleVi": "Màn 40 · Quầy Mứt Thủ Công",
+      "difficultyTag": "SuperHard",
+      "rewardCoins": 130,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.36,
+      "mixChaos": 0.82,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 3
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Grape",
+          "targetCount": 5
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 1
+        },
+        {
+          "col": 3,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 0,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 0,
+          "row": 0,
+          "requiredFlavor": "Grape"
+        },
+        {
+          "col": 3,
+          "row": 0,
+          "requiredFlavor": "Grape"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 1
+        },
+        {
+          "col": 0,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 1,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 41,
+      "titleVi": "Màn 41 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Breather",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.14,
+      "mixChaos": 0.25,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 7
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 3,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 0
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 0,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 42,
+      "titleVi": "Màn 42 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Normal",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.312,
+      "mixChaos": 0.594,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Strawberry",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 2,
+          "row": 0
+        },
+        {
+          "col": 1,
+          "row": 3
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 2,
+          "row": 2,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "requiredFlavor": "Strawberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 43,
+      "titleVi": "Màn 43 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Medium",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.338,
+      "mixChaos": 0.681,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 10
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 2,
+          "row": 2
+        },
+        {
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 3,
+          "row": 0,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 3,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 44,
+      "titleVi": "Màn 44 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Hard",
+      "rewardCoins": 90,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.364,
+      "mixChaos": 0.768,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 3
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Kiwi",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 0
+        },
+        {
+          "col": 3,
+          "row": 3
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 0,
+          "row": 1,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "requiredFlavor": "Kiwi"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 0
+        },
+        {
+          "col": 0,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 0,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 3,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 45,
+      "titleVi": "Màn 45 · Quầy Mứt Thủ Công",
+      "difficultyTag": "SuperHard",
+      "rewardCoins": 130,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.38,
+      "mixChaos": 0.855,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Pineapple",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 3
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Blueberry",
+          "targetCount": 5
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 0,
+          "row": 3
+        },
+        {
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 0,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 0,
+          "row": 0,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Blueberry"
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "requiredFlavor": "Blueberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 2
+        },
+        {
+          "col": 0,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 2,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Grape",
+            "Grape",
+            "Pineapple"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 3,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 46,
+      "titleVi": "Màn 46 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Breather",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape"
+      ],
+      "dominoChance": 0.14,
+      "mixChaos": 0.25,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 7
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 0,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 0,
+          "row": 0,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 0,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 47,
+      "titleVi": "Màn 47 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Normal",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.342,
+      "mixChaos": 0.629,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Pineapple",
+          "targetCount": 2
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 2
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Pineapple",
+          "targetCount": 2
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 2,
+          "row": 3
+        },
+        {
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Pineapple"
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "requiredFlavor": "Pineapple"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 1,
+          "row": 3
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 1,
+          "row": 3,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 48,
+      "titleVi": "Màn 48 · Quầy Mứt Thủ Công",
+      "difficultyTag": "Medium",
+      "rewardCoins": 70,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.368,
+      "mixChaos": 0.716,
+      "orderGoals": [
+        {
+          "kind": "PicnicBaskets",
+          "flavor": "None",
+          "targetCount": 11
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Strawberry",
+          "targetCount": 3
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 1
+        },
+        {
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 1,
+          "row": 2,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "requiredFlavor": "Strawberry"
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "requiredFlavor": "Strawberry"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 2,
+          "row": 1,
+          "jars": [
+            "Strawberry",
+            "Strawberry",
+            "Orange"
+          ]
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 49,
+      "titleVi": "Màn 49 · Quầy Mứt Thủ Công",
+      "difficultyTag": "SuperHard",
+      "rewardCoins": 130,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.38,
+      "mixChaos": 0.803,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Orange",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Blueberry",
+          "targetCount": 3
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Pineapple",
+          "targetCount": 3
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Orange",
+          "targetCount": 4
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 1,
+          "row": 2
+        },
+        {
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 0,
+          "row": 3,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "requiredFlavor": "Orange"
+        },
+        {
+          "col": 0,
+          "row": 1,
+          "requiredFlavor": "Orange"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 3,
+          "row": 3
+        },
+        {
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 3,
+          "row": 3,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        },
+        {
+          "col": 3,
+          "row": 0,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "jars": [
+            "Pineapple",
+            "Pineapple",
+            "Strawberry"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    },
+    {
+      "levelNumber": 50,
+      "titleVi": "Màn 50 · Quầy Mứt Thủ Công",
+      "difficultyTag": "SuperHard",
+      "rewardCoins": 200,
+      "allowedFlavors": [
+        "Strawberry",
+        "Orange",
+        "Kiwi",
+        "Blueberry",
+        "Grape",
+        "Pineapple"
+      ],
+      "dominoChance": 0.38,
+      "mixChaos": 0.89,
+      "orderGoals": [
+        {
+          "kind": "FlavorJars",
+          "flavor": "Kiwi",
+          "targetCount": 4
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Grape",
+          "targetCount": 4
+        },
+        {
+          "kind": "FlavorJars",
+          "flavor": "Strawberry",
+          "targetCount": 4
+        },
+        {
+          "kind": "StampedTiles",
+          "flavor": "Kiwi",
+          "targetCount": 5
+        }
+      ],
+      "crateCells": [
+        {
+          "col": 3,
+          "row": 0
+        },
+        {
+          "col": 0,
+          "row": 3
+        }
+      ],
+      "stampedCells": [
+        {
+          "col": 3,
+          "row": 1,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 2,
+          "row": 1,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 1,
+          "row": 1,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "requiredFlavor": "Kiwi"
+        },
+        {
+          "col": 2,
+          "row": 2,
+          "requiredFlavor": "Kiwi"
+        }
+      ],
+      "ribbonLockedCells": [
+        {
+          "col": 0,
+          "row": 1
+        },
+        {
+          "col": 3,
+          "row": 2
+        }
+      ],
+      "presetTrays": [
+        {
+          "col": 0,
+          "row": 1,
+          "jars": [
+            "Kiwi",
+            "Kiwi",
+            "Blueberry"
+          ]
+        },
+        {
+          "col": 3,
+          "row": 2,
+          "jars": [
+            "Blueberry",
+            "Blueberry",
+            "Grape"
+          ]
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "jars": [
+            "Orange",
+            "Orange",
+            "Kiwi"
+          ]
+        }
+      ],
+      "scriptedOpeningQueue": []
+    }
+  ]
+}

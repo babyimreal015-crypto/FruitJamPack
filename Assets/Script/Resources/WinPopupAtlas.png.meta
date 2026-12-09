@@ -1,0 +1,594 @@
+fileFormatVersion: 2
+guid: b5ca035fd07a49acb063cf8538d23a07
+TextureImporter:
+  serializedVersion: 13
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Frame
+  - first:
+      213: 21300002
+    second: Bear
+  - first:
+      213: 21300004
+    second: Letter0
+  - first:
+      213: 21300006
+    second: Letter1
+  - first:
+      213: 21300008
+    second: Letter2
+  - first:
+      213: 21300010
+    second: Letter3
+  - first:
+      213: 21300012
+    second: Letter4
+  - first:
+      213: 21300014
+    second: Letter5
+  - first:
+      213: 21300016
+    second: Letter6
+  - first:
+      213: 21300018
+    second: Letter7
+  - first:
+      213: 21300020
+    second: Reward
+  - first:
+      213: 21300022
+    second: Continue
+  - first:
+      213: 21300024
+    second: Close
+  - first:
+      213: 21300026
+    second: Glow
+  - first:
+      213: 21300028
+    second: Rays
+  - first:
+      213: 21300030
+    second: Fruit0
+  - first:
+      213: 21300032
+    second: Fruit1
+  - first:
+      213: 21300034
+    second: Fruit2
+  - first:
+      213: 21300036
+    second: Fruit3
+  - first:
+      213: 21300038
+    second: Fruit4
+  - first:
+      213: 21300040
+    second: Fruit5
+  - first:
+      213: 21300042
+    second: Fruit6
+  - first:
+      213: 21300044
+    second: Star
+  externalObjects: {}
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  isReadable: 0
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  maxTextureSize: 2048
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteMode: 2
+  spriteMeshType: 1
+  spritePixelsToUnits: 100
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 100
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Frame
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 335
+        width: 520
+        height: 687
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e963fdc58eaf5d36b9bdd3ee1d8c04e4
+      internalID: 21300000
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 722
+        width: 520
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 494cae250e245d65af7f2efc030d3aa6
+      internalID: 21300002
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Letter0
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 824
+        width: 70
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 686b34a65cd95fa683656e483ea0c509
+      internalID: 21300004
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Letter1
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 922
+        width: 54
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29eb128cfb62595f820009ba5c08c57d
+      internalID: 21300006
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Letter2
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 726
+        width: 58
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d59b516ace5e9cb7a4ba1b0f0d6d0c
+      internalID: 21300008
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Letter3
+      rect:
+        serializedVersion: 2
+        x: 1777
+        y: 542
+        width: 51
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb88651a33b5679a4cfc158f9cd0e05
+      internalID: 21300010
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Letter4
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 540
+        width: 62
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 772698c0edb353dfae00d53a9ea0bb1f
+      internalID: 21300012
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Letter5
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 543
+        width: 53
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c238f699675dd5a978220d35025430
+      internalID: 21300014
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Letter6
+      rect:
+        serializedVersion: 2
+        x: 1718
+        y: 541
+        width: 55
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78967b8c28de570aac217acdaabac6b0
+      internalID: 21300016
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Letter7
+      rect:
+        serializedVersion: 2
+        x: 1889
+        y: 543
+        width: 59
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed3d018a67675a399f5270f483a5e345
+      internalID: 21300018
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 393
+        width: 338
+        height: 241
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08720e2df27c59e7bad93ca4b1b20807
+      internalID: 21300020
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Continue
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 652
+        width: 212
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc4605f011c50ee892064997e5b0825
+      internalID: 21300022
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Close
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 673
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 948d7470cac550f5a2bbaad26b7887dc
+      internalID: 21300024
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glow
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 378
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b9c37bb2f55321bb71dc94e9fa4e1b
+      internalID: 21300026
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rays
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 638
+        width: 384
+        height: 384
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f370fca31b5783bd92d06bfe08fade
+      internalID: 21300028
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fruit0
+      rect:
+        serializedVersion: 2
+        x: 1952
+        y: 570
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dceb19a940f5523b97cfacee2071d2f
+      internalID: 21300030
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fruit1
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 654
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d6b2e09c65d57baa5c3f73b69722b4b
+      internalID: 21300032
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fruit2
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 654
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dfe2fa733935be48387db4dd461c6fa
+      internalID: 21300034
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fruit3
+      rect:
+        serializedVersion: 2
+        x: 1790
+        y: 654
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9f415b464350e5a8e9db310c14b82e
+      internalID: 21300036
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fruit4
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 654
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fac6f8b7aaba56148135b3b002267ec7
+      internalID: 21300038
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fruit5
+      rect:
+        serializedVersion: 2
+        x: 1926
+        y: 654
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72945ada0dd58a494fc65f8420c78cc
+      internalID: 21300040
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fruit6
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 472
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8d94d703a775b66806376c8ca8d1aef
+      internalID: 21300042
+      vertices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 472
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79894eacfb7c5f9cb68668f4ac82b935
+      internalID: 21300044
+      vertices: []
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Frame: 21300000
+      Bear: 21300002
+      Letter0: 21300004
+      Letter1: 21300006
+      Letter2: 21300008
+      Letter3: 21300010
+      Letter4: 21300012
+      Letter5: 21300014
+      Letter6: 21300016
+      Letter7: 21300018
+      Reward: 21300020
+      Continue: 21300022
+      Close: 21300024
+      Glow: 21300026
+      Rays: 21300028
+      Fruit0: 21300030
+      Fruit1: 21300032
+      Fruit2: 21300034
+      Fruit3: 21300036
+      Fruit4: 21300038
+      Fruit5: 21300040
+      Fruit6: 21300042
+      Star: 21300044
