@@ -888,6 +888,187 @@
     letter-spacing: 0.3px;
     margin: 4px 0 8px;
   }
+
+  /* Level Creation Guide & Range Constraints */
+  .guide-panel { display: none; }
+  .guide-panel.open { display: block; }
+  .guide-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .guide-step-card {
+    background: #fffcf6;
+    border: 1.5px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px 13px;
+  }
+  .guide-step-num {
+    display: inline-block;
+    background: var(--outline);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .guide-step-card h3 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    color: var(--outline);
+  }
+  .guide-step-card p, .guide-step-card li {
+    font-size: 12.8px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .guide-step-card ul {
+    margin: 4px 0 0;
+    padding-left: 17px;
+  }
+  .guide-pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: #fff7e8;
+    border: 1.5px solid #e0be8f;
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .guide-tag-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--outline);
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .guide-tag-btn:hover { background: #fbe9ce; }
+  .guide-tag-btn.active {
+    background: var(--outline);
+    color: #fff;
+    border-color: var(--outline);
+  }
+  .range-box-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 9px;
+    margin: 10px 0 12px;
+  }
+  .range-box {
+    background: #fffdf8;
+    border: 1.5px solid #e0c8a8;
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .range-box .rb-name {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .range-box .rb-val {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--blue);
+    margin: 3px 0;
+  }
+  .range-box .rb-note {
+    font-size: 11.8px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .sb-target-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: #edf5fc;
+    border: 1.5px solid #bdd7ee;
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .sb-target-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .sb-target-controls label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sb-target-controls input[type="number"],
+  .sb-target-controls select {
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1.5px solid #9dc1e2;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--outline);
+    background: #fff;
+  }
+  .range-hint {
+    margin-top: 5px;
+    font-size: 11.3px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .range-hint.ok {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .range-hint.warn {
+    background: #fff3cd;
+    color: #8a5200;
+  }
+  .sb-range-summary {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .sb-range-summary.ok { background: var(--green-soft); color: var(--green); }
+  .sb-range-summary.warn { background: #fff3cd; color: #8a5200; }
+  .rule-split-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .rule-split-card {
+    background: #fffcf6;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .rule-split-card h4 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    color: var(--outline);
+  }
+  .rule-split-card ul { margin: 0; padding-left: 17px; }
+  .rule-split-card li { margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -897,10 +1078,11 @@
     <div class="sub">Nạp file JamPackLevels.json hoặc 1 level bất kỳ để giải chi tiết công thức DI(L), xác suất RNG, kiểm định Soft-Lock và cách giải màn chơi</div>
   </div>
   <div class="header-actions">
-    <button class="btn" onclick="loadBuiltIn50()">Nạp sẵn 50 Level v12</button>
+    <button class="btn" onclick="loadBuiltIn50()">Nạp sẵn 50 Level</button>
     <button class="btn btn-secondary" onclick="downloadAll50Json()">Tải JamPackLevels.json</button>
     <button class="btn btn-secondary" onclick="togglePasteBox()">Dán JSON thủ công</button>
-    <button class="btn btn-green" onclick="switchMode('sandbox')">Tự thử công thức (Sandbox)</button>
+    <button class="btn btn-green" onclick="switchMode('sandbox')">Tạo / Thử Level (Sandbox)</button>
+    <button class="btn btn-secondary" onclick="switchMode('guide')">Hướng dẫn tạo Level</button>
   </div>
 </header>
 
@@ -933,26 +1115,219 @@
 
   <div class="tabs">
     <button id="tabAnalyzer" class="tab-btn active" onclick="switchMode('analyzer')">Phân tích Level từ JSON</button>
-    <button id="tabSandbox" class="tab-btn" onclick="switchMode('sandbox')">Tự chỉnh thông số &amp; Tính thử 1 Level (Sandbox)</button>
+    <button id="tabSandbox" class="tab-btn" onclick="switchMode('sandbox')">Tự chỉnh thông số &amp; Tạo 1 Level (Sandbox)</button>
+    <button id="tabGuide" class="tab-btn" onclick="switchMode('guide')">Hướng dẫn tạo 1 Level &amp; Khung khoảng chuẩn</button>
+  </div>
+
+  <!-- LEVEL CREATION GUIDE & REQUIRED RANGES -->
+  <div id="guidePanel" class="card guide-panel">
+    <h2>
+      <span>Hướng Dẫn Tạo 1 Level Mới — Quy Trình 4 Bước &amp; Khung Số Bắt Buộc Trong Khoảng</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-accent" onclick="applyLv51MediumPreset()">⚡ Nạp thử mẫu Lv 51 Medium</button>
+        <button class="btn btn-green" onclick="applyGuideSelectionToSandbox()">Mở Sandbox theo khung đang chọn →</button>
+      </div>
+    </h2>
+
+    <div class="guide-steps-grid">
+      <div class="guide-step-card">
+        <span class="guide-step-num">BƯỚC 1 · CHỐT KHUNG CỐ ĐỊNH</span>
+        <h3>Xác định Số màn (L), Giai đoạn &amp; Nhãn</h3>
+        <ul>
+          <li><strong>Mốc mở khóa bắt buộc:</strong> Chỉ dùng vật cản từ đúng màn mở trở đi (Hộp từ Lv 8, Lát quả từ Lv 17, Khay đôi từ Lv 22, Khay nơ từ Lv 32).</li>
+          <li><strong>Nhịp sóng 5 màn chuẩn (Lv 1–50):</strong> Dư 1 = Breather, Dư 2 = Normal, Dư 3 = Medium, Dư 4/0 lẻ = Hard, Dư 0 chẵn = SuperHard.</li>
+          <li><strong>Mở rộng Endgame (Lv 51+):</strong> Có thể đổi chu kỳ sóng (3–4 màn), nhưng <strong>tránh quá 2 màn Hard/SuperHard liên tiếp</strong> (sau Boss Lv 50 nên hạ nhiệt bằng Breather hoặc Medium).</li>
+        </ul>
+      </div>
+
+      <div class="guide-step-card">
+        <span class="guide-step-num">BƯỚC 2 · CHỌN TRONG KHOẢNG</span>
+        <h3>Chọn 8 thông số theo khung của Nhãn</h3>
+        <ul>
+          <li>Designer <strong>chủ động chọn</strong> <code>F, Beq, G_spec, D, C, S, R, M</code> nằm gọn trong khung số chuẩn bên dưới (không random mù).</li>
+          <li>Số <code>D</code> (Domino) và <code>M</code> (MixChaos) là <strong>tham số kiểm soát RNG</strong> lúc chơi: <code>MatchBias = 68% − 30%×M</code>, và chỉ khi <code>M ≥ 0,55</code> mới sinh khay 3 màu rời.</li>
+          <li>Tổng điểm <code>DI(L)</code> phải khớp dải Bậc tuyệt đối và tỷ lệ % so với đỉnh sóng.</li>
+        </ul>
+      </div>
+
+      <div class="guide-step-card">
+        <span class="guide-step-num">BƯỚC 3 · XẾP BÀN 4×4 &amp; SOFT-LOCK</span>
+        <h3>Đặt vật cản thủ công &amp; Kiểm 5 luật cứng</h3>
+        <ul>
+          <li>Tối thiểu <strong>≥ 8 ô trống</strong> đầu màn (trên 16 ô bàn 4×4).</li>
+          <li><strong>0 Hộp quà / Khay nơ bị vây kín 4 phía</strong> (luôn có ít nhất 1 ô kề cạnh mở được).</li>
+          <li>Khi <code>D &gt; 0</code> phải chừa ít nhất <strong>≥ 3 cặp ô dọc trống</strong> thẳng hàng cho Khay đôi 2×1.</li>
+          <li>Tối đa <strong>≤ 4 mục tiêu trên HUD</strong>, 100% vị mục tiêu nằm trong <code>allowedFlavors</code>, thời lượng ước lượng <strong>&lt; 180 giây</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="guide-step-card">
+        <span class="guide-step-num">BƯỚC 4 · ĐỐI CHIẾU &amp; XUẤT JSON</span>
+        <h3>Chốt Bậc (1–5), Nhãn sóng &amp; Chạy kiểm thử</h3>
+        <ul>
+          <li><strong>Bậc 1–5 (tuyệt đối theo DI):</strong> B1 (&lt;18) · B2 (18–37,9) · B3 (38–57,9) · B4 (58–77,9) · B5 (≥78).</li>
+          <li>Vào tab <strong>Sandbox</strong> để kéo thông số, click trực tiếp lên bàn gỗ 4×4 xếp vị trí vật cản, kiểm tra báo xanh <strong>Đạt 5/5 Soft-Lock</strong> và <strong>Đúng khung khoảng</strong>.</li>
+          <li>Bấm <strong>Tải file JSON Level này</strong> để nạp thẳng vào Unity hoặc nộp báo cáo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-pill-bar">
+      <strong style="font-size:13px; color:var(--outline);">Tra cứu khung khoảng bắt buộc theo Nhãn &amp; Giai đoạn:</strong>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;" id="guideTagButtons">
+        <button class="guide-tag-btn" data-tag="Breather" onclick="selectGuideTag('Breather')">Breather (Xả hơi)</button>
+        <button class="guide-tag-btn" data-tag="Normal" onclick="selectGuideTag('Normal')">Normal</button>
+        <button class="guide-tag-btn active" data-tag="Medium" onclick="selectGuideTag('Medium')">Medium</button>
+        <button class="guide-tag-btn" data-tag="Hard" onclick="selectGuideTag('Hard')">Hard (Đỉnh sóng)</button>
+        <button class="guide-tag-btn" data-tag="SuperHard" onclick="selectGuideTag('SuperHard')">SuperHard (Boss)</button>
+      </div>
+      <select id="guideStageSelect" onchange="renderGuideConstraints()" style="min-width:190px; font-weight:700;">
+        <option value="1">GĐ 1 (Lv 1–10 · Làm quen)</option>
+        <option value="2">GĐ 2 (Lv 11–20 · Mở rộng)</option>
+        <option value="3">GĐ 3 (Lv 21–30 · Chiến thuật)</option>
+        <option value="4">GĐ 4 (Lv 31–40 · Nâng cao)</option>
+        <option value="5">GĐ 5 (Lv 41–50 · Cao thủ)</option>
+        <option value="6" selected>GĐ 6 (Lv 51+ · Mở rộng Endgame)</option>
+      </select>
+    </div>
+
+    <div id="guideRangeSummaryBanner" style="font-size:13px; margin-bottom:8px; color:var(--outline);"></div>
+    <div id="guideRangeBoxes" class="range-box-grid"></div>
+
+    <details style="margin-top:8px;" open>
+      <summary style="cursor:pointer; font-weight:800; color:var(--outline); font-size:13.5px;">Bảng tổng hợp khung khoảng bắt buộc của cả 5 Nhãn độ khó</summary>
+      <div style="overflow-x:auto; margin-top:8px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Nhãn màn</th>
+              <th>Kiểu mục tiêu (G_spec)</th>
+              <th>Độ trộn màu (M)</th>
+              <th>Khay đôi (D)</th>
+              <th>Hộp / Lát / Nơ (C · S · R)</th>
+              <th>So với đỉnh sóng</th>
+              <th>Lưu ý bắt buộc</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-Breather">Breather</span></td>
+              <td><strong>Bắt buộc Basket (0.0)</strong></td>
+              <td class="num">0.00 – 0.25</td>
+              <td class="num">0% – 14%</td>
+              <td class="num">C: 0–1 · S: 0–2 · R: 0–1</td>
+              <td>≤ 60% đỉnh (tụt 25–55%)</td>
+              <td>Xả hơi sau đỉnh Hard/Boss; không bật khay 3 màu rời</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-Normal">Normal</span></td>
+              <td><strong>Basket (0.0)</strong> hoặc <strong>Jars (+2.5)</strong></td>
+              <td class="num">0.10 – 0.67</td>
+              <td class="num">0% – 35%</td>
+              <td class="num">C: 0–2 · S: 0–2 · R: 0–2</td>
+              <td>50% – 72% đỉnh</td>
+              <td>Đáy sóng đi lên hoặc màn Teach Alone (dạy cơ chế mới trên bàn thoáng)</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-Medium">Medium</span></td>
+              <td><strong>Mixed (+1.5)</strong> hoặc <strong>Jars (+2.5)</strong></td>
+              <td class="num">0.26 – 0.74</td>
+              <td class="num">0% – 37%</td>
+              <td class="num">C: 0–2 · S: 0–3 · R: 0–1</td>
+              <td>65% – 85% đỉnh</td>
+              <td>Giữa thân sóng; ưu tiên Mixed (Giỏ tự do + 1 vị chỉ định)</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-Hard">Hard</span></td>
+              <td>Chủ yếu <strong>Jars (+2.5)</strong></td>
+              <td class="num">0.42 – 0.78</td>
+              <td class="num">0% – 36%</td>
+              <td class="num">C: 0–4 · S: 0–3 · R: 0–2</td>
+              <td>82% – 96% đỉnh</td>
+              <td>Đỉnh sóng lẻ / áp đỉnh; tối đa 2 màn Hard/SuperHard liên tiếp</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-SuperHard">SuperHard</span></td>
+              <td><strong>Bắt buộc Jars (+2.5)</strong></td>
+              <td class="num">0.58 – 0.89</td>
+              <td class="num">0% – 40%</td>
+              <td class="num">C: 2–3 · S: 3–5 · R: 0–2</td>
+              <td>95% – 100% đỉnh &amp; DI ≥ 42</td>
+              <td>Boss kết giai đoạn; khóa 2–3 vị theo màu, bật khay 3 màu rời (M ≥ 0.55)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="rule-split-grid">
+      <div class="rule-split-card">
+        <h4>1. Cố định theo quy ước (Không đổi)</h4>
+        <ul>
+          <li>Bàn luôn <strong>4×4 (16 ô)</strong>, 1 giỏ đầy = <strong>6 hũ cùng vị</strong>, kệ chờ = <strong>3 khay</strong>.</li>
+          <li>Trọng số công thức <code>DI(L)</code> và 3 mức <code>G_spec</code> (0 / +1.5 / +2.5).</li>
+          <li>5 luật chống Soft-Lock bắt buộc phải ĐẠT 5/5.</li>
+        </ul>
+      </div>
+      <div class="rule-split-card">
+        <h4>2. Designer chọn trong khung khoảng</h4>
+        <ul>
+          <li>8 biến: <code>F, Beq, G_spec, D, C, S, R, M</code> chọn trong khung của Nhãn &amp; Giai đoạn.</li>
+          <li>Tọa độ đặt tay trên lưới 4×4 cho Hộp quà, Ô lát quả, Khay nơ, Khay đặt sẵn.</li>
+          <li>Kiểm tra lại điểm <code>DI(L)</code> khớp Bậc &amp; nhịp sóng mong muốn.</li>
+        </ul>
+      </div>
+      <div class="rule-split-card">
+        <h4>3. Random có kiểm soát lúc chơi (Fair RNG)</h4>
+        <ul>
+          <li>Khay đơn hay Khay đôi 2×1: random theo xác suất <code>D</code> (<code>dominoChance</code>).</li>
+          <li>Màu hũ trên kệ chờ: random theo <code>M</code> (<code>mixChaos</code>) → <code>MatchBias</code> &amp; trộn 2–3 màu.</li>
+          <li><strong>Mercy Rule 72%:</strong> Khi còn ≤ 3 ô trống tự đẩy tỉ lệ khớp màu lên 72%.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <!-- SANDBOX MODE -->
   <div id="sandboxPanel" class="card sandbox-panel">
     <h2>
-      <span>Chế độ Sandbox — Kéo thanh trượt để tính thử công thức DI(L) cho 1 Level mới</span>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-secondary" onclick="syncSandboxFromCurrent()">Lấy thông số từ màn đang xem</button>
+      <span>Chế độ Sandbox — Tạo &amp; Kiểm Định 1 Level Mới (Kèm Báo Khung Khoảng Chuẩn)</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-accent" onclick="applyLv51MediumPreset()">Mẫu Lv 51 Medium</button>
+        <button class="btn btn-secondary" onclick="syncSandboxFromCurrent()">Lấy từ màn đang xem</button>
         <button class="btn btn-green" onclick="downloadSandboxJson()">Tải file JSON Level này</button>
       </div>
     </h2>
+
+    <div class="sb-target-bar">
+      <div class="sb-target-controls">
+        <label>Số màn (L):
+          <input type="number" id="sbLevelNum" min="1" max="200" value="51" style="width:72px;" oninput="recalcSandbox()">
+        </label>
+        <label>Nhãn mục tiêu kiểm khung:
+          <select id="sbTargetTag" onchange="recalcSandbox()">
+            <option value="Breather">Breather (Xả hơi)</option>
+            <option value="Normal">Normal</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Hard">Hard</option>
+            <option value="SuperHard">SuperHard (Boss)</option>
+          </select>
+        </label>
+        <button class="btn btn-secondary btn-sm" onclick="autoFillSandboxForSelectedTarget()">Gợi ý số chuẩn cho nhãn này</button>
+      </div>
+      <div id="sbRangeSummary" class="sb-range-summary ok">✓ Đạt chuẩn khung Medium</div>
+    </div>
+
     <div class="slider-grid">
       <div class="slider-item">
-        <label><span>F — Số hương vị hoạt động</span><span id="sbFVal">4 vị</span></label>
-        <input type="range" id="sbF" min="1" max="6" step="1" value="4" oninput="recalcSandbox()">
+        <label><span>F — Số hương vị hoạt động</span><span id="sbFVal">6 vị</span></label>
+        <input type="range" id="sbF" min="1" max="6" step="1" value="6" oninput="recalcSandbox()">
+        <div id="sbFHint" class="range-hint ok"></div>
       </div>
       <div class="slider-item">
-        <label><span>Beq — Số Giỏ 6 hũ tương đương</span><span id="sbBeqVal">5 giỏ</span></label>
-        <input type="range" id="sbBeq" min="1" max="14" step="1" value="5" oninput="recalcSandbox()">
+        <label><span>Beq — Số Giỏ 6 hũ tương đương</span><span id="sbBeqVal">7 giỏ</span></label>
+        <input type="range" id="sbBeq" min="1" max="14" step="1" value="7" oninput="recalcSandbox()">
+        <div id="sbBeqHint" class="range-hint ok"></div>
       </div>
       <div class="slider-item">
         <label><span>G_spec — Kiểu Mục Tiêu</span><span id="sbGVal">Mixed (+1.5)</span></label>
@@ -961,26 +1336,32 @@
           <option value="Mixed" selected>Mixed Hỗn hợp (G_spec = +1.5)</option>
           <option value="Jars">Jars Theo màu (G_spec = +2.5)</option>
         </select>
+        <div id="sbGHint" class="range-hint ok"></div>
       </div>
       <div class="slider-item">
-        <label><span>D — Tỷ lệ Khay Đôi Dọc 2×1</span><span id="sbDVal">0%</span></label>
-        <input type="range" id="sbD" min="0" max="0.45" step="0.01" value="0" oninput="recalcSandbox()">
+        <label><span>D — Tỷ lệ Khay Đôi Dọc 2×1</span><span id="sbDVal">20%</span></label>
+        <input type="range" id="sbD" min="0" max="0.45" step="0.01" value="0.20" oninput="recalcSandbox()">
+        <div id="sbDHint" class="range-hint ok"></div>
       </div>
       <div class="slider-item">
-        <label><span>C — Số Hộp Quà Cản 1 lớp</span><span id="sbCVal">2 hộp</span></label>
-        <input type="range" id="sbC" min="0" max="10" step="1" value="2" oninput="onSandboxCountSlider('C')">
+        <label><span>C — Số Hộp Quà Cản 1 lớp</span><span id="sbCVal">1 hộp</span></label>
+        <input type="range" id="sbC" min="0" max="10" step="1" value="1" oninput="onSandboxCountSlider('C')">
+        <div id="sbCHint" class="range-hint ok"></div>
       </div>
       <div class="slider-item">
         <label><span>S — Số Ô Lát Hoa Quả</span><span id="sbSVal">2 ô</span></label>
         <input type="range" id="sbS" min="0" max="10" step="1" value="2" oninput="onSandboxCountSlider('S')">
+        <div id="sbSHint" class="range-hint ok"></div>
       </div>
       <div class="slider-item">
-        <label><span>R — Số Khay Đậy Nắp Buộc Nơ</span><span id="sbRVal">0 khay</span></label>
-        <input type="range" id="sbR" min="0" max="8" step="1" value="0" oninput="onSandboxCountSlider('R')">
+        <label><span>R — Số Khay Đậy Nắp Buộc Nơ</span><span id="sbRVal">1 khay</span></label>
+        <input type="range" id="sbR" min="0" max="8" step="1" value="1" oninput="onSandboxCountSlider('R')">
+        <div id="sbRHint" class="range-hint ok"></div>
       </div>
       <div class="slider-item">
-        <label><span>M — Độ trộn màu MixChaos</span><span id="sbMVal">0.35</span></label>
-        <input type="range" id="sbM" min="0" max="0.95" step="0.01" value="0.35" oninput="recalcSandbox()">
+        <label><span>M — Độ trộn màu MixChaos</span><span id="sbMVal">0.48</span></label>
+        <input type="range" id="sbM" min="0" max="0.95" step="0.01" value="0.48" oninput="recalcSandbox()">
+        <div id="sbMHint" class="range-hint ok"></div>
       </div>
     </div>
     <details style="margin-top:12px;">
@@ -1309,11 +1690,6 @@ function renderLevel(lv) {
       <div class="label">Không gian bàn 4×4</div>
       <div class="val">${a.freeCells} <span style="font-size:14px; color:var(--muted);">/ 16 ô trống</span></div>
       <div class="hint">${a.vertPairs} cặp ô dọc trống cho Khay Đôi</div>
-    </div>
-    <div class="kpi">
-      <div class="label">Kinh tế màn chơi</div>
-      <div class="val">${coins} <span style="font-size:14px; color:var(--muted);">Coin</span></div>
-      <div class="hint">Tương đương ${(coins/20).toFixed(1)} lượt Revive (20 xu)</div>
     </div>
   `;
 
@@ -2229,11 +2605,314 @@ function switchMode(mode) {
   currentMode = mode;
   document.getElementById("tabAnalyzer").classList.toggle("active", mode === "analyzer");
   document.getElementById("tabSandbox").classList.toggle("active", mode === "sandbox");
+  document.getElementById("tabGuide").classList.toggle("active", mode === "guide");
   document.getElementById("sandboxPanel").classList.toggle("open", mode === "sandbox");
+  document.getElementById("guidePanel").classList.toggle("open", mode === "guide");
   if (mode === "sandbox") {
     recalcSandbox();
+  } else if (mode === "guide") {
+    renderGuideConstraints();
+    if (loadedLevels[currentIdx]) renderLevel(loadedLevels[currentIdx]);
   } else if (loadedLevels[currentIdx]) {
     renderLevel(loadedLevels[currentIdx]);
+  }
+}
+
+// =========================================================================
+// LEVEL CREATION GUIDE & REQUIRED PARAMETER RANGES (BY LEVEL + TAG)
+// =========================================================================
+let selectedGuideTag = "Medium";
+
+function getStageFromLevelNum(lvNum) {
+  const n = Math.max(1, Number(lvNum) || 1);
+  if (n <= 10) return 1;
+  if (n <= 20) return 2;
+  if (n <= 30) return 3;
+  if (n <= 40) return 4;
+  if (n <= 50) return 5;
+  return 6;
+}
+
+function getLevelDesignConstraints(lvNum, tag) {
+  const L = Math.max(1, Number(lvNum) || 51);
+  const st = getStageFromLevelNum(L);
+
+  // Unlock gates by level number
+  const maxFByLv = L >= 30 ? 6 : L >= 14 ? 5 : L >= 2 ? 4 : 3;
+  const minFByStage = st === 1 ? (L === 6 ? 1 : 3) : st === 2 ? 4 : st === 3 ? 4 : st >= 4 ? 5 : 3;
+  const fMin = tag === "Breather" ? Math.max(1, minFByStage - (st >= 4 ? 0 : 0)) : Math.min(maxFByLv, st >= 4 ? 6 : minFByStage);
+  const fMax = maxFByLv;
+
+  const allowC = L >= 8;
+  const allowS = L >= 17;
+  const allowD = L >= 22;
+  const allowR = L >= 32;
+
+  // Stage-scaled Beq range
+  const beqByStage = {
+    1: [3, 6],
+    2: [3, 6],
+    3: [4, 7],
+    4: [4, 9],
+    5: [5, 12],
+    6: [5, 12]
+  }[st];
+
+  // Tag-specific hard rules (matching Bang_DoiChieu_PhanLoai_DoKho_FruitJamPack.png)
+  const tagSpecs = {
+    Breather: {
+      allowedGoals: ["Basket"],
+      goalText: "Bắt buộc Basket (0.0)",
+      mRange: [0.00, 0.25],
+      dRange: allowD ? [0.00, 0.14] : [0, 0],
+      cRange: allowC ? [0, 1] : [0, 0],
+      sRange: allowS ? [0, 2] : [0, 0],
+      rRange: allowR ? [0, 1] : [0, 0],
+      beqRange: [Math.max(3, beqByStage[0]), Math.min(7, beqByStage[1])],
+      diNote: "≤ 60% đỉnh sóng (tụt 25–55% sau đỉnh Hard/Boss)",
+      diMin: 0, diMax: st <= 2 ? 20 : st === 3 ? 35 : 45
+    },
+    Normal: {
+      allowedGoals: ["Basket", "Mixed", "Jars"],
+      goalText: "Basket (0.0) hoặc Jars (+2.5)",
+      mRange: [0.10, 0.67],
+      dRange: allowD ? [0.10, st >= 5 ? 0.35 : 0.28] : [0, 0],
+      cRange: allowC ? [0, 2] : [0, 0],
+      sRange: allowS ? [0, 2] : [0, 0],
+      rRange: allowR ? [0, 2] : [0, 0],
+      beqRange: [Math.max(3, beqByStage[0]), Math.min(7, beqByStage[1])],
+      diNote: "50% – 72% đỉnh sóng (đáy sóng đi lên hoặc màn dạy cơ chế)",
+      diMin: st === 1 ? 0 : st === 2 ? 15 : st === 3 ? 22 : 28,
+      diMax: st === 1 ? 18 : st === 2 ? 26 : st === 3 ? 42 : 60
+    },
+    Medium: {
+      allowedGoals: ["Mixed", "Jars", "Basket"],
+      goalText: "Ưu tiên Mixed (+1.5) hoặc Jars (+2.5)",
+      mRange: [0.26, 0.74],
+      dRange: allowD ? [0.14, st >= 5 ? 0.37 : 0.30] : [0, 0],
+      cRange: allowC ? [0, 2] : [0, 0],
+      sRange: allowS ? [0, 3] : [0, 0],
+      rRange: allowR ? [0, 1] : [0, 0],
+      beqRange: [Math.max(4, beqByStage[0]), Math.min(9, beqByStage[1])],
+      diNote: "65% – 85% đỉnh sóng (giữa thân sóng, giảm nhịp sau Boss)",
+      diMin: st === 1 ? 14 : st === 2 ? 20 : st === 3 ? 34 : 45,
+      diMax: st === 1 ? 25 : st === 2 ? 35 : st === 3 ? 52 : 68
+    },
+    Hard: {
+      allowedGoals: ["Jars", "Mixed"],
+      goalText: "Chủ yếu Jars (+2.5)",
+      mRange: [0.42, 0.78],
+      dRange: allowD ? [0.18, st >= 5 ? 0.36 : 0.32] : [0, 0],
+      cRange: allowC ? [1, 4] : [0, 0],
+      sRange: allowS ? [1, 3] : [0, 0],
+      rRange: allowR ? [1, 2] : [0, 0],
+      beqRange: [Math.max(5, beqByStage[0]), Math.min(9, beqByStage[1])],
+      diNote: "82% – 96% đỉnh sóng (áp đỉnh / đỉnh sóng lẻ)",
+      diMin: st === 1 ? 16 : st === 2 ? 32 : st === 3 ? 44 : 56,
+      diMax: st === 1 ? 35 : st === 2 ? 44 : st === 3 ? 58 : 76
+    },
+    SuperHard: {
+      allowedGoals: ["Jars"],
+      goalText: "Bắt buộc Jars (+2.5)",
+      mRange: [0.58, 0.89],
+      dRange: allowD ? [0.22, 0.40] : [0, 0],
+      cRange: allowC ? [2, 3] : [0, 0],
+      sRange: allowS ? [3, 5] : [0, 0],
+      rRange: allowR ? [1, 2] : [0, 0],
+      beqRange: [Math.max(6, beqByStage[0]), Math.max(9, beqByStage[1])],
+      diNote: "95% – 100% đỉnh sóng & DI ≥ 42.0 (Boss kết giai đoạn)",
+      diMin: Math.max(42, st === 3 ? 55 : st === 4 ? 68 : st >= 5 ? 72 : 42),
+      diMax: 100
+    }
+  };
+
+  const sp = tagSpecs[tag] || tagSpecs.Medium;
+  return {
+    L, st, tag,
+    F: [Math.min(fMin, fMax), fMax],
+    Beq: sp.beqRange,
+    allowedGoals: sp.allowedGoals,
+    goalText: sp.goalText,
+    D: sp.dRange,
+    C: sp.cRange,
+    S: sp.sRange,
+    R: sp.rRange,
+    M: sp.mRange,
+    diRange: [sp.diMin, sp.diMax],
+    diNote: sp.diNote,
+    unlocks: { allowC, allowS, allowD, allowR }
+  };
+}
+
+function selectGuideTag(tag) {
+  selectedGuideTag = tag;
+  document.querySelectorAll("#guideTagButtons .guide-tag-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tag === tag);
+  });
+  renderGuideConstraints();
+}
+
+function renderGuideConstraints() {
+  const st = Number(document.getElementById("guideStageSelect")?.value || 6);
+  const sampleLvByStage = { 1: 8, 2: 18, 3: 28, 4: 38, 5: 48, 6: 51 };
+  const sampleLv = sampleLvByStage[st] || 51;
+  const c = getLevelDesignConstraints(sampleLv, selectedGuideTag);
+
+  const stageNames = {
+    1: "GĐ 1 (Lv 1–10 · Làm quen)",
+    2: "GĐ 2 (Lv 11–20 · Mở rộng)",
+    3: "GĐ 3 (Lv 21–30 · Chiến thuật)",
+    4: "GĐ 4 (Lv 31–40 · Nâng cao)",
+    5: "GĐ 5 (Lv 41–50 · Cao thủ)",
+    6: "GĐ 6 (Lv 51+ · Mở rộng Endgame)"
+  };
+
+  const banner = document.getElementById("guideRangeSummaryBanner");
+  if (banner) {
+    banner.innerHTML = `Khung số chuẩn đang chọn cho <span class="badge b-${c.tag}">${c.tag}</span> tại <strong>${stageNames[st]}</strong> — Mục tiêu <strong>DI(L) ≈ ${c.diRange[0]} – ${c.diRange[1]}</strong> (${c.diNote}).`;
+  }
+
+  const boxes = [
+    { name: "F · Số hương vị", val: `${c.F[0]} – ${c.F[1]} vị`, note: `Trọng số ×8.5 từ vị 4 (mở mốc Lv 1, 2, 14, 30)` },
+    { name: "Beq · Số Giỏ mục tiêu", val: `${c.Beq[0]} – ${c.Beq[1]} giỏ`, note: `Trọng số ×1.4 từ giỏ 5 · giữ tổng thời lượng < 180s` },
+    { name: "G_spec · Kiểu Mục Tiêu", val: c.goalText, note: `Basket = 0.0 · Mixed = +1.5 · Jars = +2.5` },
+    { name: "D · Khay Đôi 2×1", val: c.unlocks.allowD ? `${Math.round(c.D[0]*100)}% – ${Math.round(c.D[1]*100)}%` : "0% (Chưa mở)", note: c.unlocks.allowD ? `Trọng số ×24.0 · cần ≥ 3 cặp ô dọc trống` : `Chỉ mở từ Lv 22 trở đi` },
+    { name: "C · Hộp Quà 1 lớp", val: c.unlocks.allowC ? `${c.C[0]} – ${c.C[1]} hộp` : "0 hộp (Chưa mở)", note: c.unlocks.allowC ? `Trọng số ×3.6/hộp · không bị vây kín 4 mặt` : `Chỉ mở từ Lv 8 trở đi` },
+    { name: "S · Ô Lát Hoa Quả", val: c.unlocks.allowS ? `${c.S[0]} – ${c.S[1]} ô` : "0 ô (Chưa mở)", note: c.unlocks.allowS ? `Trọng số ×3.0/ô · ưu tiên đồng vị mục tiêu` : `Chỉ mở từ Lv 17 trở đi` },
+    { name: "R · Khay Đậy Nắp Nơ", val: c.unlocks.allowR ? `${c.R[0]} – ${c.R[1]} khay` : "0 khay (Chưa mở)", note: c.unlocks.allowR ? `Trọng số ×2.8/khay · cần ô kề cạnh trống` : `Chỉ mở từ Lv 32 trở đi` },
+    { name: "M · Độ trộn MixChaos", val: `${c.M[0].toFixed(2)} – ${c.M[1].toFixed(2)}`, note: `Trọng số ×6.0 · M ≥ 0.55 mới bật khay 3 màu rời` },
+  ];
+
+  const wrap = document.getElementById("guideRangeBoxes");
+  if (wrap) {
+    wrap.innerHTML = boxes.map(b => `
+      <div class="range-box">
+        <div class="rb-name">${b.name}</div>
+        <div class="rb-val">${b.val}</div>
+        <div class="rb-note">${b.note}</div>
+      </div>
+    `).join("");
+  }
+}
+
+function applyLv51MediumPreset() {
+  document.getElementById("sbLevelNum").value = "51";
+  document.getElementById("sbTargetTag").value = "Medium";
+  document.getElementById("sbF").value = "6";
+  document.getElementById("sbBeq").value = "7";
+  document.getElementById("sbG").value = "Mixed";
+  document.getElementById("sbD").value = "0.20";
+  document.getElementById("sbM").value = "0.48";
+
+  sandboxBoard.crates = new Set(["1,1"]);
+  sandboxBoard.ribbons = new Set(["2,2"]);
+  sandboxBoard.stamps = new Map([["0,0", "Strawberry"], ["3,3", "Strawberry"]]);
+  sandboxBoard.presets = new Map([["2,2", ["Strawberry", "Strawberry", "Orange"]]]);
+
+  refreshSandboxSliceFlavorOptions();
+  const sel = document.getElementById("sbSliceFlavor");
+  if (sel) sel.value = "Strawberry";
+  syncSlidersFromSandboxBoard();
+  switchMode("sandbox");
+}
+
+function applyGuideSelectionToSandbox() {
+  const st = Number(document.getElementById("guideStageSelect")?.value || 6);
+  const defaultLv = { 1: 8, 2: 18, 3: 28, 4: 38, 5: 48, 6: 51 }[st] || 51;
+  document.getElementById("sbLevelNum").value = String(defaultLv);
+  document.getElementById("sbTargetTag").value = selectedGuideTag;
+  autoFillSandboxForSelectedTarget();
+  switchMode("sandbox");
+}
+
+function autoFillSandboxForSelectedTarget() {
+  const lvNum = Math.max(1, Number(document.getElementById("sbLevelNum")?.value) || 51);
+  const tag = document.getElementById("sbTargetTag")?.value || "Medium";
+  if (lvNum === 51 && tag === "Medium") {
+    applyLv51MediumPreset();
+    return;
+  }
+  const c = getLevelDesignConstraints(lvNum, tag);
+  const midInt = (a, b) => Math.round((a + b) / 2);
+  const midFlt = (a, b) => Math.round(((a + b) / 2) * 100) / 100;
+
+  document.getElementById("sbF").value = String(c.F[1]);
+  document.getElementById("sbBeq").value = String(midInt(c.Beq[0], c.Beq[1]));
+  document.getElementById("sbG").value = c.allowedGoals[0];
+  document.getElementById("sbD").value = String(midFlt(c.D[0], c.D[1]));
+  document.getElementById("sbC").value = String(midInt(c.C[0], c.C[1]));
+  document.getElementById("sbS").value = String(midInt(c.S[0], c.S[1]));
+  document.getElementById("sbR").value = String(midInt(c.R[0], c.R[1]));
+  document.getElementById("sbM").value = String(midFlt(c.M[0], c.M[1]));
+
+  autoArrangeSandboxBoard();
+}
+
+function updateSandboxRangeHints(lv, a) {
+  const lvNum = Math.max(1, Number(document.getElementById("sbLevelNum")?.value) || 51);
+  const tag = document.getElementById("sbTargetTag")?.value || "Medium";
+  const c = getLevelDesignConstraints(lvNum, tag);
+
+  const checks = [
+    {
+      id: "sbFHint",
+      ok: a.F >= c.F[0] && a.F <= c.F[1],
+      range: `Chuẩn: ${c.F[0]}–${c.F[1]} vị`
+    },
+    {
+      id: "sbBeqHint",
+      ok: a.Beq >= c.Beq[0] && a.Beq <= c.Beq[1],
+      range: `Chuẩn: ${c.Beq[0]}–${c.Beq[1]} giỏ`
+    },
+    {
+      id: "sbGHint",
+      ok: c.allowedGoals.includes(a.goalType),
+      range: c.goalText
+    },
+    {
+      id: "sbDHint",
+      ok: a.D >= c.D[0] - 0.001 && a.D <= c.D[1] + 0.001,
+      range: c.unlocks.allowD ? `Chuẩn: ${Math.round(c.D[0]*100)}%–${Math.round(c.D[1]*100)}%` : `Lv < 22 phải = 0%`
+    },
+    {
+      id: "sbCHint",
+      ok: a.C >= c.C[0] && a.C <= c.C[1],
+      range: c.unlocks.allowC ? `Chuẩn: ${c.C[0]}–${c.C[1]} hộp` : `Lv < 8 phải = 0`
+    },
+    {
+      id: "sbSHint",
+      ok: a.S >= c.S[0] && a.S <= c.S[1],
+      range: c.unlocks.allowS ? `Chuẩn: ${c.S[0]}–${c.S[1]} ô` : `Lv < 17 phải = 0`
+    },
+    {
+      id: "sbRHint",
+      ok: a.R >= c.R[0] && a.R <= c.R[1],
+      range: c.unlocks.allowR ? `Chuẩn: ${c.R[0]}–${c.R[1]} khay` : `Lv < 32 phải = 0`
+    },
+    {
+      id: "sbMHint",
+      ok: a.M >= c.M[0] - 0.001 && a.M <= c.M[1] + 0.001,
+      range: `Chuẩn: ${c.M[0].toFixed(2)}–${c.M[1].toFixed(2)}`
+    }
+  ];
+
+  let okCount = 0;
+  for (const ch of checks) {
+    if (ch.ok) okCount++;
+    const el = document.getElementById(ch.id);
+    if (!el) continue;
+    el.className = "range-hint " + (ch.ok ? "ok" : "warn");
+    el.innerHTML = `<span>${ch.range}</span><span>${ch.ok ? "✓ Khớp" : "⚠ Ngoài khung"}</span>`;
+  }
+
+  const diOk = a.di >= c.diRange[0] && a.di <= c.diRange[1];
+  const sumEl = document.getElementById("sbRangeSummary");
+  if (sumEl) {
+    const allPass = okCount === checks.length && diOk;
+    sumEl.className = "sb-range-summary " + (allPass ? "ok" : "warn");
+    sumEl.textContent = allPass
+      ? `✓ Đạt 8/8 khung ${tag} (GĐ ${c.st}) · DI ${a.di.toFixed(1)} nằm trong [${c.diRange[0]}–${c.diRange[1]}]`
+      : `⚠ Khớp ${okCount}/8 thông số · DI = ${a.di.toFixed(1)} (gợi ý ${tag} GĐ ${c.st}: ${c.diRange[0]}–${c.diRange[1]})`;
   }
 }
 
@@ -2243,10 +2922,10 @@ function switchMode(mode) {
 const ALL_SANDBOX_FLAVORS = ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"];
 let sandboxBrush = "crate";
 let sandboxBoard = {
-  crates: new Set(["0,0", "3,0"]),
-  ribbons: new Set(),
-  stamps: new Map([["1,1", "Strawberry"], ["2,1", "Strawberry"]]),
-  presets: new Map()
+  crates: new Set(["1,1"]),
+  ribbons: new Set(["2,2"]),
+  stamps: new Map([["0,0", "Strawberry"], ["3,3", "Strawberry"]]),
+  presets: new Map([["2,2", ["Strawberry", "Strawberry", "Orange"]]])
 };
 
 function setSandboxBrush(brush) {
@@ -2471,6 +3150,10 @@ function syncSandboxFromCurrent() {
   const lv = loadedLevels[currentIdx];
   if (!lv) return;
   const a = computeLevelAnalysis(lv);
+  const lvNumEl = document.getElementById("sbLevelNum");
+  if (lvNumEl) lvNumEl.value = String(lv.levelNumber || (currentIdx + 1));
+  const tagEl = document.getElementById("sbTargetTag");
+  if (tagEl && lv.difficultyTag) tagEl.value = lv.difficultyTag;
   document.getElementById("sbF").value = a.F;
   document.getElementById("sbBeq").value = Math.min(14, Math.max(1, a.Beq));
   document.getElementById("sbG").value = a.goalType;
@@ -2548,11 +3231,13 @@ function buildSandboxLevelObject() {
     orderGoals.push({ kind: "StampedTiles", flavor: fl, targetCount: cnt });
   }
 
+  const sbLvNum = Math.max(1, Number(document.getElementById("sbLevelNum")?.value) || 51);
+  const sbTargetTag = document.getElementById("sbTargetTag")?.value || "Medium";
+
   const tempLv = {
-    levelNumber: 99,
-    titleVi: "Màn Thử Nghiệm Sandbox (Tự Xếp Bàn)",
-    difficultyTag: "Medium",
-    rewardCoins: 75,
+    levelNumber: sbLvNum,
+    titleVi: `Màn ${sbLvNum} · Tạo mới (${sbTargetTag})`,
+    difficultyTag: sbTargetTag,
     allowedFlavors,
     dominoChance: D,
     mixChaos: M,
@@ -2563,9 +3248,6 @@ function buildSandboxLevelObject() {
     presetTrays,
     scriptedOpeningQueue: []
   };
-  const a = computeLevelAnalysis(tempLv);
-  tempLv.difficultyTag = a.di >= 68 ? "SuperHard" : a.di >= 45 ? "Hard" : a.di >= 22 ? "Medium" : (gType === "Basket" && M <= 0.25 ? "Breather" : "Normal");
-  tempLv.rewardCoins = tempLv.difficultyTag === "SuperHard" ? 130 : tempLv.difficultyTag === "Hard" ? 90 : tempLv.difficultyTag === "Medium" ? 70 : 55;
   return tempLv;
 }
 
@@ -2581,6 +3263,8 @@ function recalcSandbox() {
   document.getElementById("sbMVal").textContent = Number(document.getElementById("sbM").value).toFixed(2);
 
   const lv = buildSandboxLevelObject();
+  const a = computeLevelAnalysis(lv);
+  updateSandboxRangeHints(lv, a);
   document.getElementById("sandboxJsonOut").textContent = JSON.stringify(lv, null, 2);
   renderLevel(lv);
 }
@@ -2598,7 +3282,7 @@ function downloadSandboxJson() {
   const blob = new Blob([JSON.stringify(lv, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `FruitJam_Sandbox_DI_${computeLevelAnalysis(lv).di.toFixed(1)}.json`;
+  a.download = `Level_${String(lv.levelNumber || 51).padStart(3, "0")}_${lv.difficultyTag}_DI_${computeLevelAnalysis(lv).di.toFixed(1)}.json`;
   a.click();
 }
 
@@ -2628,7 +3312,8 @@ function readJsonFile(file) {
   reader.readAsText(file, "utf-8");
 }
 
-// Boot immediately with built-in 50 levels!
+// Boot immediately with built-in 50 levels + initialize guide constraints!
+renderGuideConstraints();
 loadBuiltIn50();
 </script>
 </body>
