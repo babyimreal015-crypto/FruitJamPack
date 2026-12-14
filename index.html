@@ -1373,7 +1373,7 @@
   <!-- KPI STRIP -->
   <div class="kpi-grid" id="kpiGrid"></div>
 
-  <div class="main-grid">
+  <div class="main-grid" id="mainAnalysisGrid">
     <!-- LEFT COLUMN: FORMULA SOLVER + RNG + WALKTHROUGH -->
     <div>
       <div class="card">
@@ -2608,11 +2608,17 @@ function switchMode(mode) {
   document.getElementById("tabGuide").classList.toggle("active", mode === "guide");
   document.getElementById("sandboxPanel").classList.toggle("open", mode === "sandbox");
   document.getElementById("guidePanel").classList.toggle("open", mode === "guide");
+
+  const showAnalysis = mode !== "guide";
+  const kpiEl = document.getElementById("kpiGrid");
+  const mainEl = document.getElementById("mainAnalysisGrid");
+  if (kpiEl) kpiEl.style.display = showAnalysis ? "" : "none";
+  if (mainEl) mainEl.style.display = showAnalysis ? "" : "none";
+
   if (mode === "sandbox") {
     recalcSandbox();
   } else if (mode === "guide") {
     renderGuideConstraints();
-    if (loadedLevels[currentIdx]) renderLevel(loadedLevels[currentIdx]);
   } else if (loadedLevels[currentIdx]) {
     renderLevel(loadedLevels[currentIdx]);
   }
