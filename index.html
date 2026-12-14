@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FruitJam Pack — Tool Giải Công Thức & Phân Tích Level JSON</title>
+<style>
+  :root {
+    --bg: #fdf6ec;
+    --card: #fffdf9;
+    --ink: #3c2214;
+    --muted: #7a5a44;
+    --outline: #4a2b18;
+    --border: #e2cbb0;
+    --accent: #c44d29;
+    --gold: #f2b429;
+    --gold-soft: #fff4d1;
+    --green: #266b3a;
+    --green-soft: #dff4e3;
+    --purple: #6a1b9a;
+    --purple-soft: #f0e3fa;
+    --blue: #1f4e79;
+    --blue-soft: #e6f1fb;
+    --red: #a61b1b;
+    --red-soft: #fce0dd;
+    --orange: #b54708;
+    --orange-soft: #fde7cf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(135deg, #4a2b18 0%, #6f3f21 100%);
+    color: #fff;
+    padding: 18px 24px;
+    border-bottom: 4px solid var(--gold);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 0.2px;
+  }
+  header .sub {
+    font-size: 13px;
+    color: #f6dec0;
+    margin-top: 3px;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    border: 2px solid var(--outline);
+    background: var(--gold);
+    color: var(--outline);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+  .btn-secondary { background: #fff4e3; color: var(--outline); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: #2f180b; }
+  .btn-green { background: #2e7d44; color: #fff; border-color: #1a4727; }
+  .wrap {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 18px 20px 40px;
+  }
+  .input-bar {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(74, 43, 24, 0.06);
+  }
+  .drop-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dropzone {
+    flex: 1 1 320px;
+    border: 2px dashed #b98b60;
+    background: #fff9ef;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .dropzone.dragover {
+    background: #fff1cc;
+    border-color: var(--accent);
+  }
+  .dropzone .dz-text { font-size: 13.5px; }
+  .dropzone .dz-text strong { color: var(--accent); }
+  .level-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  select, textarea, input[type="number"] {
+    font-family: inherit;
+    border: 1.5px solid #c9aa88;
+    border-radius: 8px;
+    padding: 7px 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+  }
+  select { min-width: 270px; font-weight: 600; }
+  .paste-box {
+    margin-top: 12px;
+    display: none;
+  }
+  .paste-box.open { display: block; }
+  .paste-box textarea {
+    width: 100%;
+    height: 150px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #f6ead9;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--outline);
+    color: #fff;
+    border-color: var(--outline);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .kpi .val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--outline); }
+  .kpi .hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi.kpi-di { border-color: var(--blue); background: var(--blue-soft); }
+  .kpi.kpi-di .val { color: var(--blue); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .b-Breather { background: var(--green-soft); color: var(--green); }
+  .b-Normal { background: #efefef; color: #333; }
+  .b-Medium { background: var(--gold-soft); color: #8a5a00; }
+  .b-Hard { background: var(--orange-soft); color: var(--orange); }
+  .b-SuperHard { background: var(--red-soft); color: var(--red); }
+  .b-Basket { background: var(--green-soft); color: var(--green); }
+  .b-Mixed { background: var(--purple-soft); color: var(--purple); }
+  .b-Jars { background: var(--orange-soft); color: var(--orange); }
+  .b-pass { background: var(--green-soft); color: var(--green); }
+  .b-warn { background: var(--red-soft); color: var(--red); }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.32fr 0.95fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1020px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 10px rgba(74, 43, 24, 0.05);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--outline);
+    border-bottom: 2px solid #f0dfc8;
+    padding-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .formula-box {
+    background: var(--blue-soft);
+    border: 1.5px solid #9dc0e0;
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-family: Consolas, "Courier New", monospace;
+  }
+  .formula-main {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--blue);
+    word-break: break-word;
+  }
+  .formula-sub {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #20374c;
+    background: #fff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #c9dff3;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 7px 8px;
+    border: 1px solid #e5d2bc;
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    background: #4a2b18;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    text-align: center;
+  }
+  tr:nth-child(even) td { background: #fffaf1; }
+  td.num { text-align: center; font-weight: 700; font-family: Consolas, monospace; }
+  .bar-wrap {
+    width: 100%;
+    background: #efe2d0;
+    height: 10px;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.2s ease;
+  }
+
+  /* 4x4 Board Visualizer */
+  .board-frame {
+    background: #8b5a2b;
+    border: 4px solid var(--outline);
+    border-radius: 16px;
+    padding: 12px;
+    max-width: 410px;
+    margin: 8px auto 12px;
+    box-shadow: inset 0 3px 8px rgba(0,0,0,0.22);
+  }
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .cell {
+    aspect-ratio: 1 / 1;
+    background: #f8ecd5;
+    border: 2px solid #c9a77e;
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    font-size: 11px;
+    overflow: hidden;
+  }
+  .cell-coord {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 9px;
+    color: #9e7f5d;
+    font-family: Consolas, monospace;
+  }
+  .cell.has-crate {
+    background: repeating-linear-gradient(45deg, #f3cfb3, #f3cfb3 6px, #e39f79 6px, #e39f79 12px);
+    border-color: #9b3b2e;
+  }
+  .cell.editable {
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+  }
+  .cell.editable:hover {
+    transform: translateY(-1px) scale(1.03);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(242, 180, 41, 0.55);
+    z-index: 2;
+  }
+  .board-editor-bar {
+    display: none;
+    background: #fff7e8;
+    border: 1.5px solid #e0be8f;
+    border-radius: 11px;
+    padding: 9px 10px;
+    margin-bottom: 10px;
+  }
+  .board-editor-bar.open { display: block; }
+  .board-editor-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--outline);
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brush-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .brush-btn {
+    border: 1.5px solid #cfb08d;
+    background: #fffdf8;
+    color: var(--outline);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .brush-btn:hover { background: #fbe9ce; }
+  .brush-btn.active {
+    background: var(--outline);
+    color: #fff;
+    border-color: var(--outline);
+    box-shadow: 0 2px 5px rgba(74, 43, 24, 0.22);
+  }
+  .brush-select {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1.5px solid #cfb08d;
+    background: #fff;
+    color: var(--outline);
+  }
+  .crate-tag {
+    background: #fff7eb;
+    border: 2px solid #7d2c1e;
+    color: #7d2c1e;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+  .slice-badge {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    padding: 1px 5px;
+    border-radius: 6px;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #fff;
+    border: 1.5px solid rgba(0,0,0,0.3);
+  }
+  .tray-box {
+    width: 84%;
+    background: #c68b59;
+    border: 2px solid var(--outline);
+    border-radius: 7px;
+    padding: 4px 3px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+  .jar-dot {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 1.5px solid #3c2214;
+  }
+  .jar-empty {
+    background: rgba(74, 43, 24, 0.22);
+    border: 1px dashed rgba(74, 43, 24, 0.45);
+  }
+  .ribbon-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.42);
+    border: 2.5px solid #c62828;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 2px 4px;
+    pointer-events: none;
+  }
+  .ribbon-pill {
+    background: #c62828;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff7ea;
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+  .dot-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid #3c2214;
+    display: inline-block;
+  }
+  .goals-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+  }
+  .goal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff9ee;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .step-list {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .step-list li {
+    margin-bottom: 7px;
+    font-size: 13.5px;
+  }
+  .audit-list {
+    display: grid;
+    gap: 7px;
+  }
+  .audit-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #fffcf6;
+    font-size: 13px;
+  }
+  .rng-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .rng-box {
+    background: #fff9ef;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+  }
+  .rng-box strong { display: block; font-size: 16px; color: var(--outline); margin-top: 2px; }
+
+  /* Sandbox sliders */
+  .sandbox-panel { display: none; }
+  .sandbox-panel.open { display: block; }
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .slider-item {
+    background: #fff9ef;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .slider-item label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .slider-item input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .json-preview {
+    background: #231813;
+    color: #f9e8d2;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    max-height: 220px;
+    overflow: auto;
+    white-space: pre;
+    margin-top: 10px;
+  }
+  .queue-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .queue-slot {
+    background: #f5e2c8;
+    border: 2px solid #9d7147;
+    border-radius: 10px;
+    padding: 6px 8px;
+    width: 96px;
+    text-align: center;
+    font-size: 11px;
+  }
+  .error-banner {
+    display: none;
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1.5px solid #e09992;
+    padding: 9px 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  /* Visual Step-by-Step Solver inside Section 3 */
+  .vsolve-wrap {
+    margin: 4px 0 14px;
+    padding: 13px;
+    border-radius: 13px;
+    border: 2px solid #d7b793;
+    background: linear-gradient(180deg, #fffcf6 0%, #fff4e3 100%);
+  }
+  .vsolve-wrap.collapsed { display: none; }
+  .vsolve-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .vsolve-nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .vsolve-mode-group {
+    display: inline-flex;
+    background: #f2e0c7;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .vsolve-mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--outline);
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .vsolve-mode-btn.active {
+    background: var(--outline);
+    color: #fff;
+  }
+  .vsolve-timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 11px;
+  }
+  .vsolve-pill {
+    border: 1.5px solid #cfb08d;
+    background: #fff9ef;
+    color: var(--outline);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .vsolve-pill:hover { background: #fbe8cd; }
+  .vsolve-pill.active {
+    background: var(--accent);
+    border-color: var(--outline);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(74, 43, 24, 0.22);
+  }
+  .vsolve-pill.is-win { border-color: var(--green); color: var(--green); }
+  .vsolve-pill.is-win.active { background: var(--green); color: #fff; }
+  .vsolve-pill.is-rescue { border-color: var(--red); color: var(--red); }
+  .vsolve-pill.is-rescue.active { background: var(--red); color: #fff; }
+
+  .vsolve-stage {
+    display: grid;
+    grid-template-columns: 276px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .vsolve-stage { grid-template-columns: 1fr; }
+  }
+  .vsolve-board-frame {
+    background: #b98350;
+    border: 3px solid var(--outline);
+    border-radius: 13px;
+    padding: 8px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.18);
+  }
+  .vsolve-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .vcell {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    background: #f6e7cf;
+    border: 1.5px solid #c9a67d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    overflow: hidden;
+  }
+  .vcell .cell-coord { font-size: 8px; top: 1px; left: 3px; }
+  .vcell .tray-box { width: 88%; padding: 3px 2px; gap: 2px; border-width: 1.5px; border-radius: 5px; }
+  .vcell .jar-dot { border-width: 1px; }
+  .vcell .crate-tag { font-size: 9px; padding: 1px 4px; border-width: 1.5px; }
+  .vcell .slice-badge { font-size: 8px; padding: 1px 3px; bottom: 2px; right: 2px; }
+  .vcell .ribbon-pill { font-size: 7.5px; padding: 1px 3px; }
+
+  .vcell.hl-pack {
+    background: #fff3c4;
+    border: 2.5px solid #d97706;
+    box-shadow: 0 0 0 2px rgba(242, 180, 41, 0.55) inset;
+  }
+  .vcell.hl-break-crate {
+    background: repeating-linear-gradient(45deg, #fde2dc, #fde2dc 5px, #f5b7aa 5px, #f5b7aa 10px);
+    border: 2.5px dashed #c62828;
+  }
+  .vcell.hl-unlock-ribbon {
+    background: #e9f9ef;
+    border: 2.5px solid #2e7d32;
+  }
+  .vcell.hl-harvest-slice {
+    background: #e6f7ed;
+    border: 2.5px solid #1b7f46;
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.35) inset;
+  }
+  .vcell.hl-domino {
+    background: #dff6f5;
+    border: 2.5px solid #0f766e;
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.25) inset;
+  }
+  .vcell.hl-softlock {
+    background: #fde2e1;
+    border: 2.5px solid #b91c1c;
+  }
+  .vcell.hl-broom {
+    background: #efe6ff;
+    border: 2.5px solid #6b46c1;
+  }
+  .vcell-action-tag {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    text-align: center;
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1.15;
+    padding: 2px 2px;
+    border-radius: 5px;
+    color: #fff;
+    background: #d97706;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+    z-index: 3;
+  }
+  .vcell-action-tag.tag-crate { background: #c62828; }
+  .vcell-action-tag.tag-ribbon { background: #2e7d32; }
+  .vcell-action-tag.tag-slice { background: #1b7f46; }
+  .vcell-action-tag.tag-domino { background: #0f766e; }
+  .vcell-action-tag.tag-softlock { background: #b91c1c; }
+  .vcell-action-tag.tag-broom { background: #6b46c1; }
+
+  .vsolve-info {
+    background: #fffdf9;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 13px;
+  }
+  .vsolve-step-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fdecc8;
+    color: #8a4b00;
+    margin-bottom: 5px;
+  }
+  .vsolve-step-badge.is-win { background: var(--green-soft); color: var(--green); }
+  .vsolve-step-badge.is-rescue { background: var(--red-soft); color: var(--red); }
+  .vsolve-headline {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--outline);
+    margin-bottom: 6px;
+  }
+  .vsolve-detail {
+    font-size: 13px;
+    color: #4f3524;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .vsolve-goals-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 5px;
+  }
+  .vsolve-goals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .vgoal-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff9ee;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .vgoal-chip.done {
+    background: var(--green-soft);
+    border-color: #93c99b;
+    color: var(--green);
+  }
+  .vgoal-delta {
+    background: #f59e0b;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 0 5px;
+    border-radius: 5px;
+  }
+  .vsolve-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .vsolve-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .vsolve-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .vsolve-storyboard {
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 10px;
+  }
+  .vsolve-storyboard.open { display: grid; }
+  .sb-card {
+    background: #fffdf9;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .sb-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .sb-card-head {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--outline);
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .sb-card .vsolve-board-frame { padding: 5px; border-width: 2px; border-radius: 9px; }
+  .sb-card .vsolve-grid { gap: 3px; }
+  .sb-card .vcell { border-radius: 5px; padding: 2px; }
+  .sb-card .vcell-action-tag { font-size: 7px; padding: 1px; }
+  .sb-card-foot {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.35;
+  }
+  .strategy-subhead {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 4px 0 8px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>FruitJam Pack — Tool Giải Công Thức &amp; Phân Tích Level JSON</h1>
+    <div class="sub">Nạp file JamPackLevels.json hoặc 1 level bất kỳ để giải chi tiết công thức DI(L), xác suất RNG, kiểm định Soft-Lock và cách giải màn chơi</div>
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="loadBuiltIn50()">Nạp sẵn 50 Level v12</button>
+    <button class="btn btn-secondary" onclick="downloadAll50Json()">Tải JamPackLevels.json</button>
+    <button class="btn btn-secondary" onclick="togglePasteBox()">Dán JSON thủ công</button>
+    <button class="btn btn-green" onclick="switchMode('sandbox')">Tự thử công thức (Sandbox)</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="input-bar">
+    <div class="drop-row">
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+        <div class="dz-text">
+          <strong>Chọn hoặc kéo thả file JSON vào đây</strong><br>
+          Hỗ trợ file <code>JamPackLevels.json</code> (50 level) hoặc file JSON của riêng 1 level
+        </div>
+        <button class="btn btn-secondary" type="button">Chọn file .json</button>
+        <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+      </div>
+      <div class="level-picker">
+        <button class="btn btn-secondary" onclick="stepLevel(-1)">◀ Trước</button>
+        <select id="levelSelect" onchange="onSelectLevel()"></select>
+        <button class="btn btn-secondary" onclick="stepLevel(1)">Sau ▶</button>
+      </div>
+    </div>
+    <div id="errorBanner" class="error-banner"></div>
+    <div id="pasteBox" class="paste-box">
+      <textarea id="jsonTextarea" placeholder='Dán JSON 1 level (ví dụ: {"levelNumber": 17, "allowedFlavors": [...], "orderGoals": [...]}) hoặc toàn bộ JamPackLevels.json vào đây...'></textarea>
+      <div style="margin-top:8px; display:flex; gap:8px;">
+        <button class="btn btn-accent" onclick="parsePastedJson()">Phân tích JSON đã dán</button>
+        <button class="btn btn-secondary" onclick="copyCurrentLevelJson()">Lấy JSON màn hiện tại vào ô này</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button id="tabAnalyzer" class="tab-btn active" onclick="switchMode('analyzer')">Phân tích Level từ JSON</button>
+    <button id="tabSandbox" class="tab-btn" onclick="switchMode('sandbox')">Tự chỉnh thông số &amp; Tính thử 1 Level (Sandbox)</button>
+  </div>
+
+  <!-- SANDBOX MODE -->
+  <div id="sandboxPanel" class="card sandbox-panel">
+    <h2>
+      <span>Chế độ Sandbox — Kéo thanh trượt để tính thử công thức DI(L) cho 1 Level mới</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary" onclick="syncSandboxFromCurrent()">Lấy thông số từ màn đang xem</button>
+        <button class="btn btn-green" onclick="downloadSandboxJson()">Tải file JSON Level này</button>
+      </div>
+    </h2>
+    <div class="slider-grid">
+      <div class="slider-item">
+        <label><span>F — Số hương vị hoạt động</span><span id="sbFVal">4 vị</span></label>
+        <input type="range" id="sbF" min="1" max="6" step="1" value="4" oninput="recalcSandbox()">
+      </div>
+      <div class="slider-item">
+        <label><span>Beq — Số Giỏ 6 hũ tương đương</span><span id="sbBeqVal">5 giỏ</span></label>
+        <input type="range" id="sbBeq" min="1" max="14" step="1" value="5" oninput="recalcSandbox()">
+      </div>
+      <div class="slider-item">
+        <label><span>G_spec — Kiểu Mục Tiêu</span><span id="sbGVal">Mixed (+1.5)</span></label>
+        <select id="sbG" style="width:100%; min-width:0;" onchange="recalcSandbox()">
+          <option value="Basket">Basket Tự do (G_spec = 0.0)</option>
+          <option value="Mixed" selected>Mixed Hỗn hợp (G_spec = +1.5)</option>
+          <option value="Jars">Jars Theo màu (G_spec = +2.5)</option>
+        </select>
+      </div>
+      <div class="slider-item">
+        <label><span>D — Tỷ lệ Khay Đôi Dọc 2×1</span><span id="sbDVal">0%</span></label>
+        <input type="range" id="sbD" min="0" max="0.45" step="0.01" value="0" oninput="recalcSandbox()">
+      </div>
+      <div class="slider-item">
+        <label><span>C — Số Hộp Quà Cản 1 lớp</span><span id="sbCVal">2 hộp</span></label>
+        <input type="range" id="sbC" min="0" max="10" step="1" value="2" oninput="onSandboxCountSlider('C')">
+      </div>
+      <div class="slider-item">
+        <label><span>S — Số Ô Lát Hoa Quả</span><span id="sbSVal">2 ô</span></label>
+        <input type="range" id="sbS" min="0" max="10" step="1" value="2" oninput="onSandboxCountSlider('S')">
+      </div>
+      <div class="slider-item">
+        <label><span>R — Số Khay Đậy Nắp Buộc Nơ</span><span id="sbRVal">0 khay</span></label>
+        <input type="range" id="sbR" min="0" max="8" step="1" value="0" oninput="onSandboxCountSlider('R')">
+      </div>
+      <div class="slider-item">
+        <label><span>M — Độ trộn màu MixChaos</span><span id="sbMVal">0.35</span></label>
+        <input type="range" id="sbM" min="0" max="0.95" step="0.01" value="0.35" oninput="recalcSandbox()">
+      </div>
+    </div>
+    <details style="margin-top:12px;">
+      <summary style="cursor:pointer; font-weight:700; color:var(--blue);">Xem trước mã JSON sinh ra từ Sandbox</summary>
+      <div id="sandboxJsonOut" class="json-preview"></div>
+    </details>
+  </div>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <div class="main-grid">
+    <!-- LEFT COLUMN: FORMULA SOLVER + RNG + WALKTHROUGH -->
+    <div>
+      <div class="card">
+        <h2>
+          <span>1. Lời Giải Chi Tiết Công Thức Độ Khó DI(L)</span>
+          <span id="formulaTitleBadge"></span>
+        </h2>
+        <div class="formula-box">
+          <div class="formula-main">
+            DI(L) = min(100, 8.5·max(0, F − 3) + 1.4·max(0, Beq − 4) + G_spec + 24·D + 3.6·C + 3.0·S + 2.8·R + 6.0·M)
+          </div>
+          <div class="formula-sub" id="formulaSubstituted"></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:14%">Biến số</th>
+              <th style="width:12%">Giá trị</th>
+              <th style="width:34%">Phép tính thay số</th>
+              <th style="width:12%">Điểm (+)</th>
+              <th style="width:28%">Tỷ trọng đóng góp</th>
+            </tr>
+          </thead>
+          <tbody id="formulaTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2><span>2. Công Thức Sinh Khay RNG &amp; Cơ Chế Cứu Mercy Rule</span></h2>
+        <div class="rng-grid" id="rngGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>3. Chiến Thuật &amp; Quy Trình Giải Màn Chơi</span>
+          <button id="btnToggleVisualSolve" class="btn btn-green btn-sm" onclick="toggleVisualSolver()">▼ Ẩn mô phỏng giải</button>
+        </h2>
+
+        <div id="visualSolverWrap" class="vsolve-wrap">
+          <div class="vsolve-toolbar">
+            <div class="vsolve-nav-group">
+              <button class="btn btn-secondary btn-sm" onclick="stepVisualSolve(-1)">◀ Bước trước</button>
+              <button id="btnAutoPlaySolve" class="btn btn-accent btn-sm" onclick="toggleVisualAutoPlay()">▶ Tự chạy</button>
+              <button class="btn btn-secondary btn-sm" onclick="stepVisualSolve(1)">Bước sau ▶</button>
+              <button class="btn btn-secondary btn-sm" onclick="gotoVisualStep(0)">↻ Đầu màn</button>
+            </div>
+            <div class="vsolve-mode-group">
+              <button id="vmodeSingle" class="vsolve-mode-btn active" onclick="setVisualSolverMode('single')">Từng bước</button>
+              <button id="vmodeGrid" class="vsolve-mode-btn" onclick="setVisualSolverMode('grid')">Lưới toàn bộ bước</button>
+            </div>
+          </div>
+          <div id="vsolveTimeline" class="vsolve-timeline"></div>
+          <div id="vsolveSingleStage" class="vsolve-stage"></div>
+          <div id="vsolveStoryboardGrid" class="vsolve-storyboard"></div>
+          <div class="vsolve-legend">
+            <span class="vsolve-legend-item"><span class="vsolve-swatch" style="background:#d97706;"></span>Đóng Giỏ 6/6</span>
+            <span class="vsolve-legend-item"><span class="vsolve-swatch" style="background:#c62828;"></span>Vỡ Hộp 1-HP</span>
+            <span class="vsolve-legend-item"><span class="vsolve-swatch" style="background:#2e7d32;"></span>Mở Nơ / Thu Lát</span>
+            <span class="vsolve-legend-item"><span class="vsolve-swatch" style="background:#0f766e;"></span>Vùng Khay Đôi 2×1</span>
+            <span class="vsolve-legend-item"><span class="vsolve-swatch" style="background:#6b46c1;"></span>Dùng Booster cứu</span>
+          </div>
+        </div>
+
+        <div class="strategy-subhead">Tóm tắt nguyên tắc chiến thuật</div>
+        <ol class="step-list" id="strategyList"></ol>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: 4x4 BOARD + GOALS + AUDIT -->
+    <div>
+      <div class="card">
+        <h2>
+          <span>4. Mô Phỏng Bàn Gỗ 4×4 &amp; Mục Tiêu Đơn Hàng</span>
+          <span id="boardMetaText" style="font-size:12px; color:var(--muted); font-weight:600;"></span>
+        </h2>
+        <div class="goals-strip" id="goalsStrip"></div>
+        <div class="legend-row" id="flavorLegend"></div>
+        <div id="boardEditorBar" class="board-editor-bar">
+          <div class="board-editor-title">
+            <span>Tự xếp bàn 4×4 — Chọn vật thể rồi bấm thẳng vào ô bất kỳ:</span>
+            <div style="display:flex; gap:5px;">
+              <button class="brush-btn" type="button" onclick="autoArrangeSandboxBoard()">↺ Xếp mẫu</button>
+              <button class="brush-btn" type="button" onclick="clearSandboxBoard()">✕ Xóa bàn</button>
+            </div>
+          </div>
+          <div class="brush-row">
+            <button class="brush-btn active" id="brush_crate" type="button" onclick="setSandboxBrush('crate')">Hộp 1-HP</button>
+            <button class="brush-btn" id="brush_slice" type="button" onclick="setSandboxBrush('slice')">Ô Lát Quả</button>
+            <select id="sbSliceFlavor" class="brush-select" title="Chọn vị cho Ô Lát Quả"></select>
+            <button class="brush-btn" id="brush_ribbon" type="button" onclick="setSandboxBrush('ribbon')">Khay Nơ</button>
+            <button class="brush-btn" id="brush_preset" type="button" onclick="setSandboxBrush('preset')">Khay Sẵn</button>
+            <button class="brush-btn" id="brush_empty" type="button" onclick="setSandboxBrush('empty')">Xóa ô</button>
+          </div>
+        </div>
+        <div class="board-frame">
+          <div class="board-grid" id="boardGrid"></div>
+        </div>
+        <div id="openingQueueWrap"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>5. Kiểm Định Solvability &amp; Chống Soft-Lock</span>
+          <span id="auditOverallBadge"></span>
+        </h2>
+        <div class="audit-list" id="auditList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BUILTIN_DATA = {"schemaVersion": 12, "note": "Moi muc tieu (PicnicBaskets, FlavorJars, StampedTiles) deu tinh -1 cho moi lan dong du 1 gio 6 hu. Ho tro 3 kieu muc tieu: Basket (Tu do), Mixed (Hon hop Gio + Vi, G_spec=1.5), Jars (Theo mau, G_spec=2.5). Lo trinh 50 man gian deu: Booster (Lv 4, 12, 27) & Mechanic (Lv 8, 17, 22, 32).", "levels": [{"levelNumber": 1, "titleVi": "Màn 1 · Tiệm Mứt Nắng Mai", "difficultyTag": "Normal", "rewardCoins": 50, "allowedFlavors": ["Strawberry", "Orange", "Kiwi"], "dominoChance": 0.0, "mixChaos": 0.1, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 3}], "crateCells": [], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 1, "jars": ["Strawberry", "Strawberry", "Strawberry"]}, {"col": 2, "row": 1, "jars": ["Orange", "Orange", "Orange"]}, {"col": 2, "row": 2, "jars": ["Kiwi", "Kiwi"]}], "scriptedOpeningQueue": [{"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Orange", "Orange", "Orange"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Kiwi", "Kiwi", "Strawberry"], "secondaryJars": []}]}, {"levelNumber": 2, "titleVi": "Màn 2 · Mùa Việt Quất Chín", "difficultyTag": "Normal", "rewardCoins": 50, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.15, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 2}], "crateCells": [], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 1, "jars": ["Blueberry", "Blueberry", "Blueberry"]}, {"col": 2, "row": 2, "jars": ["Strawberry", "Strawberry", "Strawberry"]}], "scriptedOpeningQueue": [{"shape": "Single1x1", "primaryJars": ["Blueberry", "Blueberry", "Blueberry"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Orange", "Orange", "Kiwi"], "secondaryJars": []}]}, {"levelNumber": 3, "titleVi": "Màn 3 · Nhịp Đóng Giỏ Nhanh", "difficultyTag": "Normal", "rewardCoins": 55, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.24, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 5}], "crateCells": [], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Strawberry", "Strawberry", "Strawberry"]}, {"col": 2, "row": 2, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": [{"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Orange", "Orange", "Orange"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Blueberry", "Blueberry", "Kiwi"], "secondaryJars": []}]}, {"levelNumber": 4, "titleVi": "Màn 4 · Xáo Khay Đón Khách", "difficultyTag": "Medium", "rewardCoins": 55, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.3, "orderGoals": [{"kind": "FlavorJars", "flavor": "Orange", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 1}], "crateCells": [], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 0, "jars": ["Strawberry", "Strawberry", "Orange"]}, {"col": 2, "row": 0, "jars": ["Kiwi", "Kiwi", "Blueberry"]}, {"col": 0, "row": 1, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 5, "titleVi": "Màn 5 · Đơn Hàng Giờ Cao Điểm", "difficultyTag": "Hard", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.45, "orderGoals": [{"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Orange", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 2}], "crateCells": [], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 1, "jars": ["Strawberry", "Strawberry", "Orange"]}, {"col": 2, "row": 2, "jars": ["Kiwi", "Kiwi", "Blueberry"]}, {"col": 1, "row": 2, "jars": ["Orange", "Orange", "Strawberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 6, "titleVi": "Màn 6 · Chuỗi Combo Mứt Dâu", "difficultyTag": "Breather", "rewardCoins": 55, "allowedFlavors": ["Strawberry"], "dominoChance": 0.0, "mixChaos": 0.0, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 4}], "crateCells": [], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 0, "row": 0, "jars": ["Strawberry", "Strawberry"]}, {"col": 1, "row": 0, "jars": ["Strawberry", "Strawberry"]}, {"col": 2, "row": 0, "jars": ["Strawberry", "Strawberry"]}, {"col": 3, "row": 0, "jars": ["Strawberry", "Strawberry"]}, {"col": 0, "row": 1, "jars": ["Strawberry", "Strawberry"]}, {"col": 3, "row": 1, "jars": ["Strawberry", "Strawberry"]}, {"col": 0, "row": 2, "jars": ["Strawberry", "Strawberry"]}, {"col": 1, "row": 2, "jars": ["Strawberry", "Strawberry"]}, {"col": 2, "row": 2, "jars": ["Strawberry", "Strawberry"]}, {"col": 3, "row": 2, "jars": ["Strawberry", "Strawberry"]}, {"col": 0, "row": 3, "jars": ["Strawberry", "Strawberry"]}, {"col": 1, "row": 3, "jars": ["Strawberry", "Strawberry"]}, {"col": 2, "row": 3, "jars": ["Strawberry", "Strawberry"]}, {"col": 3, "row": 3, "jars": ["Strawberry", "Strawberry"]}], "scriptedOpeningQueue": [{"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}]}, {"levelNumber": 7, "titleVi": "Màn 7 · Quầy Mứt Hai Vị", "difficultyTag": "Normal", "rewardCoins": 60, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.24, "orderGoals": [{"kind": "FlavorJars", "flavor": "Orange", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 2}], "crateCells": [], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 3, "row": 1, "jars": ["Orange", "Orange", "Kiwi"]}, {"col": 1, "row": 3, "jars": ["Strawberry", "Strawberry", "Orange"]}], "scriptedOpeningQueue": []}, {"levelNumber": 8, "titleVi": "Màn 8 · Hộp Quà Chắn Bàn", "difficultyTag": "Medium", "rewardCoins": 65, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.26, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 4}], "crateCells": [{"col": 1, "row": 1}, {"col": 2, "row": 2}], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Strawberry", "Strawberry", "Strawberry"]}, {"col": 2, "row": 1, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": [{"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Orange", "Orange", "Kiwi"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Blueberry", "Blueberry", "Orange"], "secondaryJars": []}]}, {"levelNumber": 9, "titleVi": "Màn 9 · Hai Góc Khăn Caro", "difficultyTag": "Medium", "rewardCoins": 70, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.32, "orderGoals": [{"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 2}], "crateCells": [{"col": 0, "row": 0}, {"col": 3, "row": 3}], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 2, "row": 3, "jars": ["Orange", "Orange", "Kiwi"]}, {"col": 1, "row": 1, "jars": ["Kiwi", "Kiwi", "Blueberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 10, "titleVi": "Màn 10 · Bức Tường Hộp Quà", "difficultyTag": "Hard", "rewardCoins": 100, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.44, "orderGoals": [{"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Orange", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 2}], "crateCells": [{"col": 0, "row": 1}, {"col": 1, "row": 1}, {"col": 2, "row": 1}, {"col": 3, "row": 1}], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Strawberry", "Strawberry", "Strawberry"]}, {"col": 2, "row": 2, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 11, "titleVi": "Màn 11 · Sớm Mai Nhẹ Nhàng", "difficultyTag": "Breather", "rewardCoins": 60, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.18, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 4}], "crateCells": [{"col": 0, "row": 0}], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 1, "jars": ["Orange", "Orange", "Orange"]}, {"col": 2, "row": 2, "jars": ["Strawberry", "Strawberry", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 12, "titleVi": "Màn 12 · Chổi Phép Dọn Quầy", "difficultyTag": "Normal", "rewardCoins": 65, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.3, "orderGoals": [{"kind": "FlavorJars", "flavor": "Orange", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 2}], "crateCells": [{"col": 1, "row": 0}, {"col": 2, "row": 3}], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Kiwi", "Kiwi", "Blueberry"]}, {"col": 2, "row": 2, "jars": ["Strawberry", "Strawberry", "Orange"]}, {"col": 0, "row": 2, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 13, "titleVi": "Màn 13 · Lối Đi Giữa Bàn", "difficultyTag": "Medium", "rewardCoins": 65, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.36, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Orange", "targetCount": 2}], "crateCells": [{"col": 0, "row": 1}, {"col": 3, "row": 2}], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 2, "row": 2, "jars": ["Strawberry", "Strawberry", "Orange"]}, {"col": 0, "row": 2, "jars": ["Blueberry", "Blueberry", "Strawberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 14, "titleVi": "Màn 14 · Mùa Nho Tím Về Làng", "difficultyTag": "Medium", "rewardCoins": 70, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.0, "mixChaos": 0.32, "orderGoals": [{"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Grape", "targetCount": 2}], "crateCells": [{"col": 1, "row": 1}], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 2, "row": 1, "jars": ["Grape", "Grape", "Grape"]}, {"col": 1, "row": 2, "jars": ["Strawberry", "Strawberry", "Orange"]}], "scriptedOpeningQueue": [{"shape": "Single1x1", "primaryJars": ["Grape", "Grape", "Grape"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Kiwi"], "secondaryJars": []}]}, {"levelNumber": 15, "titleVi": "Màn 15 · Ngã Ba Hộp Quà", "difficultyTag": "Hard", "rewardCoins": 95, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.0, "mixChaos": 0.48, "orderGoals": [{"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Grape", "targetCount": 2}], "crateCells": [{"col": 0, "row": 0}, {"col": 2, "row": 1}, {"col": 3, "row": 3}], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 3, "row": 2, "jars": ["Grape", "Grape", "Strawberry"]}, {"col": 1, "row": 0, "jars": ["Kiwi", "Kiwi", "Blueberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 16, "titleVi": "Màn 16 · Thư Thả Giữa Phiên", "difficultyTag": "Breather", "rewardCoins": 60, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.2, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 5}], "crateCells": [{"col": 3, "row": 0}], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 0, "jars": ["Orange", "Orange", "Kiwi"]}, {"col": 2, "row": 0, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 17, "titleVi": "Màn 17 · Lát Dâu Chỉ Định", "difficultyTag": "Normal", "rewardCoins": 65, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.22, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Strawberry", "targetCount": 2}], "crateCells": [], "stampedCells": [{"col": 1, "row": 1, "requiredFlavor": "Strawberry"}, {"col": 2, "row": 1, "requiredFlavor": "Strawberry"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Strawberry", "Strawberry", "Strawberry"]}, {"col": 2, "row": 2, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": [{"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Orange", "Orange", "Kiwi"], "secondaryJars": []}]}, {"levelNumber": 18, "titleVi": "Màn 18 · Lát Kiwi Quanh Hộp", "difficultyTag": "Medium", "rewardCoins": 70, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.0, "mixChaos": 0.36, "orderGoals": [{"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Kiwi", "targetCount": 2}], "crateCells": [{"col": 0, "row": 1}], "stampedCells": [{"col": 2, "row": 1, "requiredFlavor": "Kiwi"}, {"col": 2, "row": 2, "requiredFlavor": "Kiwi"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Kiwi", "Kiwi", "Kiwi"]}, {"col": 1, "row": 1, "jars": ["Blueberry", "Blueberry", "Grape"]}], "scriptedOpeningQueue": []}, {"levelNumber": 19, "titleVi": "Màn 19 · Hàng Lát Việt Quất", "difficultyTag": "Hard", "rewardCoins": 85, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.0, "mixChaos": 0.42, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 4}, {"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Blueberry", "targetCount": 3}], "crateCells": [{"col": 0, "row": 0}, {"col": 2, "row": 1}], "stampedCells": [{"col": 1, "row": 3, "requiredFlavor": "Blueberry"}, {"col": 2, "row": 3, "requiredFlavor": "Blueberry"}, {"col": 3, "row": 3, "requiredFlavor": "Blueberry"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Blueberry", "Blueberry", "Strawberry"]}, {"col": 3, "row": 1, "jars": ["Grape", "Grape", "Blueberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 20, "titleVi": "Màn 20 · Lễ Hội Vườn Nho", "difficultyTag": "SuperHard", "rewardCoins": 120, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.0, "mixChaos": 0.58, "orderGoals": [{"kind": "FlavorJars", "flavor": "Grape", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Orange", "targetCount": 1}, {"kind": "StampedTiles", "flavor": "Grape", "targetCount": 3}], "crateCells": [{"col": 1, "row": 1}, {"col": 0, "row": 3}], "stampedCells": [{"col": 2, "row": 1, "requiredFlavor": "Grape"}, {"col": 3, "row": 1, "requiredFlavor": "Grape"}, {"col": 3, "row": 2, "requiredFlavor": "Grape"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Grape", "Grape", "Grape"]}, {"col": 2, "row": 3, "jars": ["Strawberry", "Strawberry", "Orange"]}], "scriptedOpeningQueue": []}, {"levelNumber": 21, "titleVi": "Màn 21 · Buổi Sáng Hương Cam", "difficultyTag": "Breather", "rewardCoins": 65, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry"], "dominoChance": 0.0, "mixChaos": 0.2, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 4}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 2}], "crateCells": [{"col": 0, "row": 0}], "stampedCells": [{"col": 1, "row": 2, "requiredFlavor": "Orange"}, {"col": 2, "row": 2, "requiredFlavor": "Orange"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 1, "jars": ["Orange", "Orange", "Orange"]}, {"col": 2, "row": 1, "jars": ["Strawberry", "Strawberry", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 22, "titleVi": "Màn 22 · Khay Đôi Dọc 2×1", "difficultyTag": "Normal", "rewardCoins": 70, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.16, "mixChaos": 0.28, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 5}], "crateCells": [], "stampedCells": [], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Strawberry", "Strawberry", "Strawberry"]}, {"col": 2, "row": 2, "jars": ["Grape", "Grape", "Orange"]}], "scriptedOpeningQueue": [{"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Strawberry"], "secondaryJars": []}, {"shape": "DominoV2x1", "primaryJars": ["Grape", "Grape", "Grape"], "secondaryJars": ["Orange", "Orange", "Kiwi"]}]}, {"levelNumber": 23, "titleVi": "Màn 23 · Khay Đôi & Lát Dâu", "difficultyTag": "Medium", "rewardCoins": 70, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.18, "mixChaos": 0.36, "orderGoals": [{"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Grape", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Strawberry", "targetCount": 2}], "crateCells": [{"col": 0, "row": 0}], "stampedCells": [{"col": 2, "row": 1, "requiredFlavor": "Strawberry"}, {"col": 3, "row": 1, "requiredFlavor": "Strawberry"}], "ribbonLockedCells": [], "presetTrays": [{"col": 2, "row": 2, "jars": ["Strawberry", "Strawberry", "Grape"]}], "scriptedOpeningQueue": []}, {"levelNumber": 24, "titleVi": "Màn 24 · Hàng Cam Trên Cao", "difficultyTag": "Hard", "rewardCoins": 85, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.2, "mixChaos": 0.48, "orderGoals": [{"kind": "FlavorJars", "flavor": "Orange", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 3}], "crateCells": [{"col": 0, "row": 2}, {"col": 2, "row": 3}], "stampedCells": [{"col": 1, "row": 0, "requiredFlavor": "Orange"}, {"col": 2, "row": 0, "requiredFlavor": "Orange"}, {"col": 3, "row": 0, "requiredFlavor": "Orange"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 1, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 25, "titleVi": "Màn 25 · Góc Kẹt Khay Đôi", "difficultyTag": "Hard", "rewardCoins": 95, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.22, "mixChaos": 0.54, "orderGoals": [{"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Grape", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Kiwi", "targetCount": 3}], "crateCells": [{"col": 1, "row": 1}, {"col": 2, "row": 2}], "stampedCells": [{"col": 2, "row": 1, "requiredFlavor": "Kiwi"}, {"col": 3, "row": 1, "requiredFlavor": "Kiwi"}, {"col": 3, "row": 2, "requiredFlavor": "Kiwi"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Kiwi", "Kiwi", "Grape"]}], "scriptedOpeningQueue": []}, {"levelNumber": 26, "titleVi": "Màn 26 · Gió Mát Vườn Quả", "difficultyTag": "Breather", "rewardCoins": 70, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.1, "mixChaos": 0.22, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 5}, {"kind": "StampedTiles", "flavor": "Blueberry", "targetCount": 2}], "crateCells": [{"col": 3, "row": 3}], "stampedCells": [{"col": 1, "row": 1, "requiredFlavor": "Blueberry"}, {"col": 2, "row": 1, "requiredFlavor": "Blueberry"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Blueberry", "Blueberry", "Strawberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 27, "titleVi": "Màn 27 · Đổi Chỗ Tạo Combo", "difficultyTag": "Normal", "rewardCoins": 70, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.16, "mixChaos": 0.34, "orderGoals": [{"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Grape", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Blueberry", "targetCount": 2}], "crateCells": [{"col": 0, "row": 0}, {"col": 3, "row": 3}], "stampedCells": [{"col": 1, "row": 2, "requiredFlavor": "Blueberry"}, {"col": 2, "row": 2, "requiredFlavor": "Blueberry"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 1, "jars": ["Blueberry", "Blueberry", "Grape"]}, {"col": 2, "row": 1, "jars": ["Grape", "Grape", "Blueberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 28, "titleVi": "Màn 28 · Dải Dâu Cuối Bàn", "difficultyTag": "Medium", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.2, "mixChaos": 0.42, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 4}, {"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Strawberry", "targetCount": 3}], "crateCells": [{"col": 1, "row": 1}, {"col": 3, "row": 1}], "stampedCells": [{"col": 0, "row": 3, "requiredFlavor": "Strawberry"}, {"col": 1, "row": 3, "requiredFlavor": "Strawberry"}, {"col": 2, "row": 3, "requiredFlavor": "Strawberry"}], "ribbonLockedCells": [], "presetTrays": [{"col": 2, "row": 2, "jars": ["Strawberry", "Strawberry", "Orange"]}], "scriptedOpeningQueue": []}, {"levelNumber": 29, "titleVi": "Màn 29 · Góc Nho Chiến Thuật", "difficultyTag": "Hard", "rewardCoins": 90, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.24, "mixChaos": 0.56, "orderGoals": [{"kind": "FlavorJars", "flavor": "Grape", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Orange", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Grape", "targetCount": 3}], "crateCells": [{"col": 0, "row": 1}, {"col": 1, "row": 2}], "stampedCells": [{"col": 2, "row": 0, "requiredFlavor": "Grape"}, {"col": 3, "row": 0, "requiredFlavor": "Grape"}, {"col": 3, "row": 1, "requiredFlavor": "Grape"}], "ribbonLockedCells": [], "presetTrays": [{"col": 2, "row": 1, "jars": ["Grape", "Grape", "Orange"]}], "scriptedOpeningQueue": []}, {"levelNumber": 30, "titleVi": "Màn 30 · Đại Tiệc Mứt Dứa", "difficultyTag": "SuperHard", "rewardCoins": 130, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.24, "mixChaos": 0.62, "orderGoals": [{"kind": "FlavorJars", "flavor": "Pineapple", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Pineapple", "targetCount": 4}], "crateCells": [{"col": 1, "row": 1}, {"col": 2, "row": 2}], "stampedCells": [{"col": 0, "row": 0, "requiredFlavor": "Pineapple"}, {"col": 1, "row": 0, "requiredFlavor": "Pineapple"}, {"col": 2, "row": 3, "requiredFlavor": "Pineapple"}, {"col": 3, "row": 3, "requiredFlavor": "Pineapple"}], "ribbonLockedCells": [], "presetTrays": [{"col": 0, "row": 2, "jars": ["Pineapple", "Pineapple", "Strawberry"]}, {"col": 3, "row": 1, "jars": ["Strawberry", "Strawberry", "Pineapple"]}], "scriptedOpeningQueue": []}, {"levelNumber": 31, "titleVi": "Màn 31 · Nghỉ Tay Hương Cam", "difficultyTag": "Breather", "rewardCoins": 70, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.12, "mixChaos": 0.24, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 5}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 2}], "crateCells": [{"col": 0, "row": 3}], "stampedCells": [{"col": 1, "row": 1, "requiredFlavor": "Orange"}, {"col": 2, "row": 1, "requiredFlavor": "Orange"}], "ribbonLockedCells": [], "presetTrays": [{"col": 1, "row": 2, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 32, "titleVi": "Màn 32 · Khay Đậy Nắp Buộc Nơ", "difficultyTag": "Normal", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.14, "mixChaos": 0.28, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 5}], "crateCells": [], "stampedCells": [], "ribbonLockedCells": [{"col": 1, "row": 1}, {"col": 2, "row": 2}], "presetTrays": [{"col": 1, "row": 1, "jars": ["Strawberry", "Strawberry", "Strawberry"]}, {"col": 2, "row": 2, "jars": ["Grape", "Grape", "Grape"]}, {"col": 1, "row": 2, "jars": ["Orange", "Orange", "Orange"]}], "scriptedOpeningQueue": [{"shape": "Single1x1", "primaryJars": ["Orange", "Orange", "Orange"], "secondaryJars": []}, {"shape": "Single1x1", "primaryJars": ["Strawberry", "Strawberry", "Grape"], "secondaryJars": []}]}, {"levelNumber": 33, "titleVi": "Màn 33 · Mở Nắp Vào Lát Dâu", "difficultyTag": "Medium", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.18, "mixChaos": 0.42, "orderGoals": [{"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Pineapple", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Strawberry", "targetCount": 2}], "crateCells": [{"col": 0, "row": 0}], "stampedCells": [{"col": 2, "row": 1, "requiredFlavor": "Strawberry"}, {"col": 3, "row": 1, "requiredFlavor": "Strawberry"}], "ribbonLockedCells": [{"col": 1, "row": 1}], "presetTrays": [{"col": 1, "row": 1, "jars": ["Strawberry", "Strawberry", "Pineapple"]}, {"col": 2, "row": 2, "jars": ["Strawberry", "Strawberry", "Pineapple"]}], "scriptedOpeningQueue": []}, {"levelNumber": 34, "titleVi": "Màn 34 · Tam Giác Vườn Cam", "difficultyTag": "Hard", "rewardCoins": 90, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.22, "mixChaos": 0.54, "orderGoals": [{"kind": "FlavorJars", "flavor": "Orange", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Grape", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 3}], "crateCells": [{"col": 0, "row": 0}, {"col": 1, "row": 1}], "stampedCells": [{"col": 2, "row": 1, "requiredFlavor": "Orange"}, {"col": 3, "row": 1, "requiredFlavor": "Orange"}, {"col": 3, "row": 2, "requiredFlavor": "Orange"}], "ribbonLockedCells": [{"col": 2, "row": 2}], "presetTrays": [{"col": 2, "row": 2, "jars": ["Orange", "Orange", "Orange"]}, {"col": 1, "row": 2, "jars": ["Orange", "Orange", "Grape"]}], "scriptedOpeningQueue": []}, {"levelNumber": 35, "titleVi": "Màn 35 · Bàn Cờ Chéo Kiwi", "difficultyTag": "Hard", "rewardCoins": 100, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.26, "mixChaos": 0.62, "orderGoals": [{"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Pineapple", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Kiwi", "targetCount": 3}], "crateCells": [{"col": 0, "row": 1}, {"col": 1, "row": 2}], "stampedCells": [{"col": 1, "row": 0, "requiredFlavor": "Kiwi"}, {"col": 2, "row": 0, "requiredFlavor": "Kiwi"}, {"col": 3, "row": 0, "requiredFlavor": "Kiwi"}], "ribbonLockedCells": [{"col": 2, "row": 1}, {"col": 3, "row": 2}], "presetTrays": [{"col": 2, "row": 1, "jars": ["Kiwi", "Kiwi", "Kiwi"]}, {"col": 3, "row": 2, "jars": ["Pineapple", "Pineapple", "Kiwi"]}, {"col": 2, "row": 2, "jars": ["Kiwi", "Kiwi", "Pineapple"]}], "scriptedOpeningQueue": []}, {"levelNumber": 36, "titleVi": "Màn 36 · Quầy Mứt Nắng Chiều", "difficultyTag": "Breather", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.14, "mixChaos": 0.25, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 6}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 2}], "crateCells": [{"col": 1, "row": 0}], "stampedCells": [{"col": 2, "row": 0, "requiredFlavor": "Orange"}, {"col": 3, "row": 0, "requiredFlavor": "Orange"}], "ribbonLockedCells": [{"col": 2, "row": 3}], "presetTrays": [{"col": 2, "row": 3, "jars": ["Orange", "Orange", "Kiwi"]}, {"col": 1, "row": 2, "jars": ["Strawberry", "Strawberry", "Orange"]}], "scriptedOpeningQueue": []}, {"levelNumber": 37, "titleVi": "Màn 37 · Sáu Vị Hội Tụ", "difficultyTag": "Normal", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.271, "mixChaos": 0.586, "orderGoals": [{"kind": "FlavorJars", "flavor": "Orange", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 2}], "crateCells": [{"col": 1, "row": 3}, {"col": 1, "row": 1}], "stampedCells": [{"col": 2, "row": 1, "requiredFlavor": "Orange"}, {"col": 2, "row": 0, "requiredFlavor": "Orange"}], "ribbonLockedCells": [{"col": 2, "row": 2}], "presetTrays": [{"col": 2, "row": 2, "jars": ["Orange", "Orange", "Kiwi"]}, {"col": 0, "row": 2, "jars": ["Blueberry", "Blueberry", "Grape"]}], "scriptedOpeningQueue": []}, {"levelNumber": 38, "titleVi": "Màn 38 · Dây Chuyền Đóng Giỏ", "difficultyTag": "Medium", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.294, "mixChaos": 0.664, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 5}, {"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Kiwi", "targetCount": 3}], "crateCells": [{"col": 2, "row": 1}, {"col": 1, "row": 2}], "stampedCells": [{"col": 3, "row": 3, "requiredFlavor": "Kiwi"}, {"col": 2, "row": 3, "requiredFlavor": "Kiwi"}, {"col": 3, "row": 2, "requiredFlavor": "Kiwi"}], "ribbonLockedCells": [{"col": 0, "row": 0}], "presetTrays": [{"col": 0, "row": 0, "jars": ["Kiwi", "Kiwi", "Blueberry"]}, {"col": 0, "row": 2, "jars": ["Strawberry", "Strawberry", "Orange"]}], "scriptedOpeningQueue": []}, {"levelNumber": 39, "titleVi": "Màn 39 · Khóa Kép Hương Dứa", "difficultyTag": "Hard", "rewardCoins": 95, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.317, "mixChaos": 0.742, "orderGoals": [{"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Pineapple", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Blueberry", "targetCount": 3}], "crateCells": [{"col": 3, "row": 3}, {"col": 3, "row": 0}], "stampedCells": [{"col": 3, "row": 2, "requiredFlavor": "Blueberry"}, {"col": 3, "row": 1, "requiredFlavor": "Blueberry"}, {"col": 2, "row": 2, "requiredFlavor": "Blueberry"}], "ribbonLockedCells": [{"col": 0, "row": 3}, {"col": 0, "row": 1}], "presetTrays": [{"col": 0, "row": 3, "jars": ["Blueberry", "Blueberry", "Grape"]}, {"col": 0, "row": 1, "jars": ["Grape", "Grape", "Pineapple"]}, {"col": 1, "row": 0, "jars": ["Kiwi", "Kiwi", "Blueberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 40, "titleVi": "Màn 40 · Đại Tiệc Thu Hoạch", "difficultyTag": "SuperHard", "rewardCoins": 130, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.32, "mixChaos": 0.82, "orderGoals": [{"kind": "FlavorJars", "flavor": "Grape", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Grape", "targetCount": 4}], "crateCells": [{"col": 0, "row": 1}, {"col": 3, "row": 2}], "stampedCells": [{"col": 1, "row": 0, "requiredFlavor": "Grape"}, {"col": 2, "row": 0, "requiredFlavor": "Grape"}, {"col": 1, "row": 1, "requiredFlavor": "Grape"}, {"col": 0, "row": 0, "requiredFlavor": "Grape"}], "ribbonLockedCells": [{"col": 3, "row": 1}, {"col": 0, "row": 2}], "presetTrays": [{"col": 3, "row": 1, "jars": ["Grape", "Grape", "Pineapple"]}, {"col": 0, "row": 2, "jars": ["Pineapple", "Pineapple", "Strawberry"]}, {"col": 1, "row": 3, "jars": ["Pineapple", "Pineapple", "Strawberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 41, "titleVi": "Màn 41 · Chặng Nghỉ Cao Thủ", "difficultyTag": "Breather", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.14, "mixChaos": 0.25, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 7}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 2}], "crateCells": [{"col": 0, "row": 2}], "stampedCells": [{"col": 2, "row": 3, "requiredFlavor": "Orange"}, {"col": 1, "row": 3, "requiredFlavor": "Orange"}], "ribbonLockedCells": [{"col": 1, "row": 0}], "presetTrays": [{"col": 1, "row": 0, "jars": ["Orange", "Orange", "Kiwi"]}, {"col": 2, "row": 0, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 42, "titleVi": "Màn 42 · Nhịp Xếp Bốn Cơ Chế", "difficultyTag": "Normal", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.311, "mixChaos": 0.626, "orderGoals": [{"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Strawberry", "targetCount": 2}], "crateCells": [{"col": 2, "row": 0}, {"col": 1, "row": 3}], "stampedCells": [{"col": 2, "row": 2, "requiredFlavor": "Strawberry"}, {"col": 1, "row": 2, "requiredFlavor": "Strawberry"}], "ribbonLockedCells": [{"col": 1, "row": 1}], "presetTrays": [{"col": 1, "row": 1, "jars": ["Strawberry", "Strawberry", "Orange"]}, {"col": 0, "row": 1, "jars": ["Grape", "Grape", "Pineapple"]}], "scriptedOpeningQueue": []}, {"levelNumber": 43, "titleVi": "Màn 43 · Tám Giỏ Mùa Vàng", "difficultyTag": "Medium", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.334, "mixChaos": 0.704, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 6}, {"kind": "FlavorJars", "flavor": "Orange", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 3}], "crateCells": [{"col": 2, "row": 2}, {"col": 0, "row": 0}], "stampedCells": [{"col": 3, "row": 0, "requiredFlavor": "Orange"}, {"col": 3, "row": 1, "requiredFlavor": "Orange"}, {"col": 2, "row": 0, "requiredFlavor": "Orange"}], "ribbonLockedCells": [{"col": 3, "row": 3}], "presetTrays": [{"col": 3, "row": 3, "jars": ["Orange", "Orange", "Kiwi"]}, {"col": 1, "row": 3, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": []}, {"levelNumber": 44, "titleVi": "Màn 44 · Nút Thắt Việt Quất", "difficultyTag": "Hard", "rewardCoins": 95, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.357, "mixChaos": 0.782, "orderGoals": [{"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Grape", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Kiwi", "targetCount": 3}], "crateCells": [{"col": 0, "row": 0}, {"col": 3, "row": 3}], "stampedCells": [{"col": 0, "row": 1, "requiredFlavor": "Kiwi"}, {"col": 1, "row": 1, "requiredFlavor": "Kiwi"}, {"col": 0, "row": 2, "requiredFlavor": "Kiwi"}], "ribbonLockedCells": [{"col": 3, "row": 0}, {"col": 0, "row": 3}], "presetTrays": [{"col": 3, "row": 0, "jars": ["Kiwi", "Kiwi", "Blueberry"]}, {"col": 0, "row": 3, "jars": ["Blueberry", "Blueberry", "Grape"]}, {"col": 1, "row": 3, "jars": ["Grape", "Grape", "Pineapple"]}], "scriptedOpeningQueue": []}, {"levelNumber": 45, "titleVi": "Màn 45 · Thử Thách Bậc Thầy", "difficultyTag": "SuperHard", "rewardCoins": 130, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.34, "mixChaos": 0.86, "orderGoals": [{"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Pineapple", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Orange", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Blueberry", "targetCount": 4}], "crateCells": [{"col": 0, "row": 3}, {"col": 0, "row": 1}], "stampedCells": [{"col": 1, "row": 0, "requiredFlavor": "Blueberry"}, {"col": 1, "row": 1, "requiredFlavor": "Blueberry"}, {"col": 0, "row": 0, "requiredFlavor": "Blueberry"}, {"col": 2, "row": 0, "requiredFlavor": "Blueberry"}], "ribbonLockedCells": [{"col": 3, "row": 2}, {"col": 0, "row": 2}], "presetTrays": [{"col": 3, "row": 2, "jars": ["Blueberry", "Blueberry", "Grape"]}, {"col": 0, "row": 2, "jars": ["Grape", "Grape", "Pineapple"]}, {"col": 2, "row": 3, "jars": ["Strawberry", "Strawberry", "Orange"]}], "scriptedOpeningQueue": []}, {"levelNumber": 46, "titleVi": "Màn 46 · Hơi Thở Trước Đích", "difficultyTag": "Breather", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape"], "dominoChance": 0.14, "mixChaos": 0.25, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 7}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 2}], "crateCells": [{"col": 3, "row": 1}], "stampedCells": [{"col": 1, "row": 0, "requiredFlavor": "Orange"}, {"col": 0, "row": 0, "requiredFlavor": "Orange"}], "ribbonLockedCells": [{"col": 0, "row": 2}], "presetTrays": [{"col": 0, "row": 2, "jars": ["Orange", "Orange", "Kiwi"]}, {"col": 1, "row": 1, "jars": ["Kiwi", "Kiwi", "Blueberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 47, "titleVi": "Màn 47 · Nước Rút Vườn Quả", "difficultyTag": "Normal", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.351, "mixChaos": 0.666, "orderGoals": [{"kind": "FlavorJars", "flavor": "Pineapple", "targetCount": 2}, {"kind": "FlavorJars", "flavor": "Orange", "targetCount": 2}, {"kind": "StampedTiles", "flavor": "Pineapple", "targetCount": 2}], "crateCells": [{"col": 2, "row": 3}, {"col": 2, "row": 0}], "stampedCells": [{"col": 1, "row": 1, "requiredFlavor": "Pineapple"}, {"col": 1, "row": 0, "requiredFlavor": "Pineapple"}], "ribbonLockedCells": [{"col": 1, "row": 3}], "presetTrays": [{"col": 1, "row": 3, "jars": ["Pineapple", "Pineapple", "Strawberry"]}, {"col": 2, "row": 1, "jars": ["Pineapple", "Pineapple", "Strawberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 48, "titleVi": "Màn 48 · Chín Giỏ Đơn Lớn", "difficultyTag": "Medium", "rewardCoins": 75, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.374, "mixChaos": 0.744, "orderGoals": [{"kind": "PicnicBaskets", "flavor": "None", "targetCount": 6}, {"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Strawberry", "targetCount": 3}], "crateCells": [{"col": 1, "row": 1}, {"col": 2, "row": 2}], "stampedCells": [{"col": 1, "row": 2, "requiredFlavor": "Strawberry"}, {"col": 1, "row": 3, "requiredFlavor": "Strawberry"}, {"col": 0, "row": 2, "requiredFlavor": "Strawberry"}], "ribbonLockedCells": [{"col": 2, "row": 1}], "presetTrays": [{"col": 2, "row": 1, "jars": ["Strawberry", "Strawberry", "Orange"]}, {"col": 3, "row": 2, "jars": ["Kiwi", "Kiwi", "Blueberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 49, "titleVi": "Màn 49 · Tiền Đồn Đỉnh Cao", "difficultyTag": "SuperHard", "rewardCoins": 130, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.36, "mixChaos": 0.822, "orderGoals": [{"kind": "FlavorJars", "flavor": "Orange", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Blueberry", "targetCount": 3}, {"kind": "FlavorJars", "flavor": "Pineapple", "targetCount": 3}, {"kind": "StampedTiles", "flavor": "Orange", "targetCount": 4}], "crateCells": [{"col": 1, "row": 2}, {"col": 0, "row": 0}], "stampedCells": [{"col": 0, "row": 3, "requiredFlavor": "Orange"}, {"col": 0, "row": 2, "requiredFlavor": "Orange"}, {"col": 1, "row": 3, "requiredFlavor": "Orange"}, {"col": 0, "row": 1, "requiredFlavor": "Orange"}], "ribbonLockedCells": [{"col": 3, "row": 3}, {"col": 3, "row": 0}], "presetTrays": [{"col": 3, "row": 3, "jars": ["Orange", "Orange", "Kiwi"]}, {"col": 3, "row": 0, "jars": ["Kiwi", "Kiwi", "Blueberry"]}, {"col": 2, "row": 2, "jars": ["Pineapple", "Pineapple", "Strawberry"]}], "scriptedOpeningQueue": []}, {"levelNumber": 50, "titleVi": "Màn 50 · Đỉnh Cao Tiệm Mứt Thủ Công", "difficultyTag": "SuperHard", "rewardCoins": 200, "allowedFlavors": ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"], "dominoChance": 0.38, "mixChaos": 0.89, "orderGoals": [{"kind": "FlavorJars", "flavor": "Kiwi", "targetCount": 4}, {"kind": "FlavorJars", "flavor": "Grape", "targetCount": 4}, {"kind": "FlavorJars", "flavor": "Strawberry", "targetCount": 4}, {"kind": "StampedTiles", "flavor": "Kiwi", "targetCount": 5}], "crateCells": [{"col": 3, "row": 0}, {"col": 0, "row": 3}], "stampedCells": [{"col": 3, "row": 1, "requiredFlavor": "Kiwi"}, {"col": 2, "row": 1, "requiredFlavor": "Kiwi"}, {"col": 1, "row": 1, "requiredFlavor": "Kiwi"}, {"col": 2, "row": 0, "requiredFlavor": "Kiwi"}, {"col": 2, "row": 2, "requiredFlavor": "Kiwi"}], "ribbonLockedCells": [{"col": 0, "row": 1}, {"col": 3, "row": 2}], "presetTrays": [{"col": 0, "row": 1, "jars": ["Kiwi", "Kiwi", "Blueberry"]}, {"col": 3, "row": 2, "jars": ["Blueberry", "Blueberry", "Grape"]}, {"col": 0, "row": 2, "jars": ["Orange", "Orange", "Kiwi"]}], "scriptedOpeningQueue": []}]};
+
+const FLAVOR_META = {
+  Strawberry: { vi: "Dâu", color: "#E8404E" },
+  Orange:     { vi: "Cam", color: "#F5942A" },
+  Kiwi:       { vi: "Kiwi", color: "#7EBC36" },
+  Blueberry:  { vi: "Việt Quất", color: "#5276D8" },
+  Grape:      { vi: "Nho", color: "#9C4EC0" },
+  Pineapple:  { vi: "Dứa", color: "#F2C42E" },
+  None:       { vi: "Tự do", color: "#A66A38" }
+};
+
+const TERM_COLORS = {
+  F: "#2b6cb0",
+  Beq: "#dd6b20",
+  G: "#805ad5",
+  D: "#2c7a7b",
+  C: "#c53030",
+  S: "#2f855a",
+  R: "#b83280",
+  M: "#718096"
+};
+
+let loadedLevels = [];
+let currentIdx = 0;
+let currentMode = "analyzer";
+let visualSteps = [];
+let visualStepIdx = 0;
+let visualSolverOpen = true;
+let visualSolverViewMode = "single";
+let visualAutoTimer = null;
+
+function showError(msg) {
+  const el = document.getElementById("errorBanner");
+  if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
+  el.style.display = "block";
+  el.textContent = msg;
+}
+
+function getGoalModeAndSpec(level) {
+  const goals = level.orderGoals || [];
+  let hasBasket = false, hasFlavorJar = false, basketEq = 0;
+  for (const g of goals) {
+    const k = String(g.kind || "");
+    if (k === "PicnicBaskets") {
+      hasBasket = true;
+      basketEq += Number(g.targetCount || 0);
+    } else if (k === "FlavorJars") {
+      hasFlavorJar = true;
+      basketEq += Number(g.targetCount || 0);
+    }
+  }
+  if (basketEq <= 0) {
+    for (const g of goals) basketEq += Number(g.targetCount || 0);
+  }
+  let goalType = "Jars", gSpec = 2.5;
+  if (hasBasket && !hasFlavorJar) { goalType = "Basket"; gSpec = 0.0; }
+  else if (hasBasket && hasFlavorJar) { goalType = "Mixed"; gSpec = 1.5; }
+  else { goalType = "Jars"; gSpec = 2.5; }
+  return { goalType, gSpec, basketEq };
+}
+
+function getTier(di) {
+  if (di < 18) return { tier: 1, name: "Bậc 1 — Làm quen / Xả hơi" };
+  if (di < 38) return { tier: 2, name: "Bậc 2 — Trung bình" };
+  if (di < 58) return { tier: 3, name: "Bậc 3 — Chiến thuật" };
+  if (di < 78) return { tier: 4, name: "Bậc 4 — Nâng cao / SuperHard" };
+  return { tier: 5, name: "Bậc 5 — BOSS Đỉnh cao" };
+}
+
+function estimatePlaySeconds(di, beq, f, c, s, r, d) {
+  // Matches FruitJamPack_50Levels_Deconstruction.xlsx / sync_50levels_data.py model
+  const sec = Math.round(18 + beq * 8.2 + Math.max(0, f - 3) * 4.5 + c * 2.2 + s * 2.5 + r * 2.4 + d * 18 + di * 0.14);
+  return Math.max(25, sec);
+}
+
+function computeLevelAnalysis(lv) {
+  const flavors = lv.allowedFlavors || ["Strawberry", "Orange", "Kiwi"];
+  const F = flavors.length;
+  const { goalType, gSpec, basketEq: Beq } = getGoalModeAndSpec(lv);
+  const D = Number(lv.dominoChance || 0);
+  const C = (lv.crateCells || []).length;
+  const S = (lv.stampedCells || []).length;
+  const R = (lv.ribbonLockedCells || []).length;
+  const M = Number(lv.mixChaos || 0);
+
+  const tF   = 8.5 * Math.max(0, F - 3);
+  const tBeq = 1.4 * Math.max(0, Beq - 4);
+  const tG   = gSpec;
+  const tD   = 24.0 * D;
+  const tC   = 3.6 * C;
+  const tS   = 3.0 * S;
+  const tR   = 2.8 * R;
+  const tM   = 6.0 * M;
+
+  const rawSum = tF + tBeq + tG + tD + tC + tS + tR + tM;
+  const di = Math.round(Math.min(100, rawSum) * 10) / 10;
+  const tierInfo = getTier(di);
+  const estSec = estimatePlaySeconds(di, Beq, F, C, S, R, D);
+
+  // Board spatial & soft-lock check
+  const gridBlocked = Array.from({ length: 4 }, () => Array(4).fill(false));
+  const crateSet = new Set();
+  const ribbonSet = new Set();
+  const presetMap = new Map();
+  const stampMap = new Map();
+
+  for (const pt of (lv.crateCells || [])) {
+    crateSet.add(`${pt.col},${pt.row}`);
+    if (pt.row >= 0 && pt.row < 4 && pt.col >= 0 && pt.col < 4) gridBlocked[pt.row][pt.col] = true;
+  }
+  for (const pt of (lv.ribbonLockedCells || [])) {
+    ribbonSet.add(`${pt.col},${pt.row}`);
+    if (pt.row >= 0 && pt.row < 4 && pt.col >= 0 && pt.col < 4) gridBlocked[pt.row][pt.col] = true;
+  }
+  for (const tr of (lv.presetTrays || [])) {
+    presetMap.set(`${tr.col},${tr.row}`, tr);
+    if (tr.row >= 0 && tr.row < 4 && tr.col >= 0 && tr.col < 4) gridBlocked[tr.row][tr.col] = true;
+  }
+  for (const st of (lv.stampedCells || [])) {
+    stampMap.set(`${st.col},${st.row}`, st.requiredFlavor || "Strawberry");
+  }
+
+  let freeCells = 0;
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!gridBlocked[r][c]) freeCells++;
+
+  let vertPairs = 0;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+    if (!gridBlocked[r][c] && !gridBlocked[r + 1][c]) vertPairs++;
+  }
+
+  const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+  let isolatedCrates = 0, isolatedRibbons = 0;
+  for (const pt of (lv.crateCells || [])) {
+    const hasOpenNeighbor = dirs.some(([dc, dr]) => {
+      const nc = pt.col + dc, nr = pt.row + dr;
+      return nc >= 0 && nc < 4 && nr >= 0 && nr < 4 && !crateSet.has(`${nc},${nr}`) && !ribbonSet.has(`${nc},${nr}`);
+    });
+    if (!hasOpenNeighbor) isolatedCrates++;
+  }
+  for (const pt of (lv.ribbonLockedCells || [])) {
+    const hasOpenNeighbor = dirs.some(([dc, dr]) => {
+      const nc = pt.col + dc, nr = pt.row + dr;
+      return nc >= 0 && nc < 4 && nr >= 0 && nr < 4 && !crateSet.has(`${nc},${nr}`) && !ribbonSet.has(`${nc},${nr}`);
+    });
+    if (!hasOpenNeighbor) isolatedRibbons++;
+  }
+
+  const allowedSet = new Set(flavors);
+  let invalidFlavors = 0;
+  for (const g of (lv.orderGoals || [])) {
+    if (g.flavor && g.flavor !== "None" && !allowedSet.has(g.flavor)) invalidFlavors++;
+  }
+  for (const st of (lv.stampedCells || [])) {
+    if (st.requiredFlavor && !allowedSet.has(st.requiredFlavor)) invalidFlavors++;
+  }
+
+  return {
+    F, Beq, goalType, gSpec, D, C, S, R, M,
+    terms: [
+      { key: "F",   label: "F (Số vị)",     val: `${F} vị`,            calc: `8.5 × max(0, ${F} − 3)`,     pts: tF },
+      { key: "Beq", label: "Beq (Số giỏ)",  val: `${Beq} giỏ`,         calc: `1.4 × max(0, ${Beq} − 4)`,   pts: tBeq },
+      { key: "G",   label: "G_spec (Kiểu)", val: goalType,             calc: goalType === "Basket" ? "0.0 (Tự do)" : goalType === "Mixed" ? "+1.5 (Hỗn hợp)" : "+2.5 (Theo màu)", pts: tG },
+      { key: "D",   label: "D (Khay đôi)",  val: `${Math.round(D*100)}%`, calc: `24.0 × ${D.toFixed(2)}`,    pts: tD },
+      { key: "C",   label: "C (Hộp quà)",   val: `${C} hộp`,           calc: `3.6 × ${C}`,                 pts: tC },
+      { key: "S",   label: "S (Lát quả)",   val: `${S} ô`,             calc: `3.0 × ${S}`,                 pts: tS },
+      { key: "R",   label: "R (Khay nơ)",   val: `${R} khay`,          calc: `2.8 × ${R}`,                 pts: tR },
+      { key: "M",   label: "M (Trộn màu)",  val: M.toFixed(2),         calc: `6.0 × ${M.toFixed(2)}`,      pts: tM }
+    ],
+    rawSum, di, tierInfo, estSec,
+    freeCells, vertPairs, isolatedCrates, isolatedRibbons, invalidFlavors,
+    crateSet, ribbonSet, presetMap, stampMap
+  };
+}
+
+function renderLevel(lv) {
+  const a = computeLevelAnalysis(lv);
+  const tag = lv.difficultyTag || (a.di >= 70 ? "SuperHard" : a.di >= 45 ? "Hard" : a.di >= 25 ? "Medium" : "Normal");
+  const coins = lv.rewardCoins || 50;
+
+  // 1. KPI strip
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi kpi-di">
+      <div class="label">Chỉ số độ khó DI(L)</div>
+      <div class="val">${a.di.toFixed(1)} <span style="font-size:14px; font-weight:600;">/ 100</span></div>
+      <div class="hint">${a.tierInfo.name}</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Phân loại &amp; Mục tiêu</div>
+      <div class="val" style="font-size:18px; margin-top:8px;">
+        <span class="badge b-${tag}">${tag}</span>
+        <span class="badge b-${a.goalType}">${a.goalType}</span>
+      </div>
+      <div class="hint">${a.F} hương vị · ${a.Beq} giỏ tương đương</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Thời lượng ước lượng</div>
+      <div class="val">${a.estSec}s <span style="font-size:14px; color:var(--muted);">(${(a.estSec/60).toFixed(2)}p)</span></div>
+      <div class="hint">${a.estSec < 180 ? "Đạt chuẩn < 3 phút (Min 50 Lv)" : "Cảnh báo: vượt 3 phút!"}</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Không gian bàn 4×4</div>
+      <div class="val">${a.freeCells} <span style="font-size:14px; color:var(--muted);">/ 16 ô trống</span></div>
+      <div class="hint">${a.vertPairs} cặp ô dọc trống cho Khay Đôi</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Kinh tế màn chơi</div>
+      <div class="val">${coins} <span style="font-size:14px; color:var(--muted);">Coin</span></div>
+      <div class="hint">Tương đương ${(coins/20).toFixed(1)} lượt Revive (20 xu)</div>
+    </div>
+  `;
+
+  // 2. Formula breakdown
+  document.getElementById("formulaTitleBadge").innerHTML =
+    `<span class="badge b-${tag}">Lv ${lv.levelNumber || "?"} · DI = ${a.di.toFixed(1)}</span>`;
+
+  const sumStr = a.terms.map(t => t.pts.toFixed(2).replace(/\.00$/, "")).join(" + ");
+  document.getElementById("formulaSubstituted").innerHTML =
+    `<strong>Thay số:</strong> DI = min(100, ${sumStr}) = min(100, ${a.rawSum.toFixed(2)}) = <strong style="color:#c44d29; font-size:15px;">${a.di.toFixed(1)}</strong>`;
+
+  const denom = Math.max(0.01, a.rawSum);
+  let rowsHtml = "";
+  for (const t of a.terms) {
+    const pct = a.rawSum > 0 ? Math.round((t.pts / denom) * 100) : 0;
+    const col = TERM_COLORS[t.key] || "#4a2b18";
+    rowsHtml += `
+      <tr>
+        <td><strong>${t.label}</strong></td>
+        <td class="num">${t.val}</td>
+        <td style="font-family:Consolas,monospace; font-size:12.5px;">${t.calc}</td>
+        <td class="num" style="color:${t.pts > 0 ? col : '#999'}">+${t.pts.toFixed(2).replace(/\.00$/, ".0")}</td>
+        <td>
+          <div style="display:flex; align-items:center; gap:7px;">
+            <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%; background:${col};"></div></div>
+            <span style="min-width:34px; font-size:11.5px; font-weight:700; text-align:right;">${pct}%</span>
+          </div>
+        </td>
+      </tr>`;
+  }
+  rowsHtml += `
+    <tr style="background:#e6f1fb;">
+      <td colspan="3" style="text-align:right; font-weight:800; color:#1f4e79;">TỔNG ĐIỂM ĐỘ KHÓ DI(L) (làm tròn 1 chữ số thập phân)</td>
+      <td class="num" style="font-size:15px; color:#1f4e79;">${a.di.toFixed(1)}</td>
+      <td style="font-weight:700; font-size:12px; color:#1f4e79;">${a.tierInfo.name}</td>
+    </tr>`;
+  document.getElementById("formulaTableBody").innerHTML = rowsHtml;
+
+  // 3. RNG & Mercy Rule
+  const mix2 = Math.round((0.18 + 0.40 * a.M) * 100);
+  const mix3 = Math.round((0.32 + 0.40 * a.M) * 100);
+  const matchBias = Math.round((0.68 - 0.30 * a.M) * 100);
+  const allow3Colors = a.M >= 0.55;
+  document.getElementById("rngGrid").innerHTML = `
+    <div class="rng-box">
+      Phân bổ số hũ mỗi khay trên kệ
+      <strong>22% (1 hũ) · 46% (2 hũ) · 32% (3 hũ)</strong>
+      Cố định mọi màn để giữ nhịp nhảy gom ổn định.
+    </div>
+    <div class="rng-box">
+      Tỷ lệ sinh màu khớp bàn (MatchBias)
+      <strong>${matchBias}% bình thường → 72% Mercy Rule</strong>
+      Công thức: 68% − 30%×M. Tự bật 72% khi còn ≤ 3 ô trống!
+    </div>
+    <div class="rng-box">
+      Tỷ lệ khay bị trộn nhiều màu (MixChaos = ${a.M.toFixed(2)})
+      <strong>Khay 2 hũ: ${mix2}% · Khay 3 hũ: ${mix3}%</strong>
+      Khay 3 màu khác nhau: <span style="color:${allow3Colors ? '#a61b1b' : '#266b3a'}; font-weight:700;">${allow3Colors ? "ĐANG BẬT (M ≥ 0.55)" : "TẮT (M < 0.55)"}</span>
+    </div>
+    <div class="rng-box">
+      Tỷ lệ xuất hiện Khay Đôi Dọc 2×1
+      <strong>${Math.round(a.D * 100)}% mỗi khay chờ</strong>
+      ${a.D > 0 ? "Chỉ sinh khi bàn còn ≥ 4 ô trống và có ≥ 1 cặp ô dọc liền kề." : "Tắt ở màn này (chỉ bật từ Level 22 trở đi)."}
+    </div>
+  `;
+
+  // 4. Board 4x4 & Goals
+  document.getElementById("boardMetaText").textContent = lv.titleVi || `Level ${lv.levelNumber || "Custom"}`;
+  const goalsHtml = (lv.orderGoals || []).map(g => {
+    const fm = FLAVOR_META[g.flavor] || FLAVOR_META.None;
+    const label = g.kind === "PicnicBaskets"
+      ? `Giỏ Tự do: ${g.targetCount}`
+      : g.kind === "StampedTiles"
+        ? `Lát ${fm.vi}: ${g.targetCount}`
+        : `Hũ ${fm.vi}: ${g.targetCount}`;
+    return `<div class="goal-pill"><span class="dot-swatch" style="background:${fm.color}"></span>${label}</div>`;
+  }).join("");
+  document.getElementById("goalsStrip").innerHTML = goalsHtml;
+
+  document.getElementById("flavorLegend").innerHTML = (lv.allowedFlavors || []).map(fl => {
+    const fm = FLAVOR_META[fl] || { vi: fl, color: "#999" };
+    return `<span class="legend-chip"><span class="dot-swatch" style="background:${fm.color}"></span>${fm.vi}</span>`;
+  }).join("");
+
+  let boardHtml = "";
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const key = `${c},${r}`;
+      const isCrate = a.crateSet.has(key);
+      const isRibbon = a.ribbonSet.has(key);
+      const preset = a.presetMap.get(key);
+      const stampFl = a.stampMap.get(key);
+      let inner = `<span class="cell-coord">(${c},${r})</span>`;
+
+      if (isCrate) {
+        inner += `<div class="crate-tag">HỘP 1-HP</div>`;
+      } else if (preset) {
+        const jars = preset.jars || [];
+        let dots = "";
+        for (let k = 0; k < 6; k++) {
+          if (k < jars.length) {
+            const fm = FLAVOR_META[jars[k]] || { color: "#ccc" };
+            dots += `<div class="jar-dot" style="background:${fm.color}" title="${fm.vi}"></div>`;
+          } else {
+            dots += `<div class="jar-dot jar-empty"></div>`;
+          }
+        }
+        inner += `<div class="tray-box">${dots}</div>`;
+      }
+      if (stampFl) {
+        const fm = FLAVOR_META[stampFl] || { vi: stampFl, color: "#444" };
+        inner += `<span class="slice-badge" style="background:${fm.color}">Lát ${fm.vi}</span>`;
+      }
+      if (isRibbon) {
+        inner += `<div class="ribbon-overlay"><span class="ribbon-pill">NƠ KHÓA</span></div>`;
+      }
+      const editableCls = currentMode === "sandbox" ? " editable" : "";
+      const clickAttr = currentMode === "sandbox" ? ` onclick="onSandboxCellClick(${c},${r})" title="Bấm để đặt / gỡ vật thể tại (${c},${r})"` : "";
+      boardHtml += `<div class="cell ${isCrate ? 'has-crate' : ''}${editableCls}"${clickAttr}>${inner}</div>`;
+    }
+  }
+  document.getElementById("boardGrid").innerHTML = boardHtml;
+  const edBar = document.getElementById("boardEditorBar");
+  if (edBar) edBar.classList.toggle("open", currentMode === "sandbox");
+
+  const q = lv.scriptedOpeningQueue || [];
+  if (q.length > 0) {
+    let qHtml = `<div style="text-align:center; font-size:12px; font-weight:700; color:var(--muted); margin-top:6px;">Kệ chờ mở màn có kịch bản sẵn (${q.length} khay)</div><div class="queue-row">`;
+    for (let i = 0; i < q.length; i++) {
+      const jars = q[i].primaryJars || [];
+      let dots = "";
+      for (let k = 0; k < 6; k++) {
+        if (k < jars.length) {
+          const fm = FLAVOR_META[jars[k]] || { color: "#ccc" };
+          dots += `<div class="jar-dot" style="background:${fm.color}"></div>`;
+        } else dots += `<div class="jar-dot jar-empty"></div>`;
+      }
+      qHtml += `<div class="queue-slot"><div class="tray-box" style="width:100%">${dots}</div><div style="margin-top:3px;">Kệ ${i+1}</div></div>`;
+    }
+    qHtml += `</div>`;
+    document.getElementById("openingQueueWrap").innerHTML = qHtml;
+  } else {
+    document.getElementById("openingQueueWrap").innerHTML =
+      `<div style="text-align:center; font-size:12px; color:var(--muted); margin-top:4px;">Kệ chờ sinh động theo Fair RNG (MixChaos = ${a.M.toFixed(2)}, MatchBias = ${matchBias}%)</div>`;
+  }
+
+  // 5. Solvability & Soft-lock Audit
+  const hudCount = (lv.orderGoals || []).length;
+  const isLv6Combo = lv.levelNumber === 6;
+  const checks = [
+    {
+      name: "Không gian trống đầu màn",
+      ok: isLv6Combo || a.freeCells >= 8,
+      detail: isLv6Combo ? "Màn Combo 1 màu đặc biệt (14 khay Dâu sẵn, chừa 2 ô giữa nổ chuỗi)." : `${a.freeCells}/16 ô trống (chuẩn ≥ 8 ô).`
+    },
+    {
+      name: "Khả năng tiếp cận Hộp Quà & Khay Nơ (Chống Soft-Lock)",
+      ok: a.isolatedCrates === 0 && a.isolatedRibbons === 0,
+      detail: (a.isolatedCrates + a.isolatedRibbons === 0)
+        ? `0 vật cản bị cô lập (${a.C} hộp, ${a.R} khay nơ đều có ô kề cạnh mở khóa được).`
+        : `Cảnh báo: ${a.isolatedCrates} hộp và ${a.isolatedRibbons} khay nơ bị vây kín!`
+    },
+    {
+      name: "Cặp ô dọc trống cho Khay Đôi 2×1",
+      ok: a.D === 0 || a.vertPairs >= 3,
+      detail: a.D === 0 ? "Không dùng Khay Đôi ở màn này." : `${a.vertPairs} cặp ô dọc trống (chuẩn ≥ 3 cặp).`
+    },
+    {
+      name: "Hợp lệ hương vị mục tiêu & Số ô HUD",
+      ok: a.invalidFlavors === 0 && hudCount <= 4,
+      detail: `${hudCount} ô hiển thị HUD (chuẩn ≤ 4) · ${a.invalidFlavors === 0 ? "100% vị hợp lệ" : a.invalidFlavors + " vị không thuộc AllowedFlavors!"}`
+    },
+    {
+      name: "Thời lượng chuẩn dưới 3 phút",
+      ok: a.estSec < 180,
+      detail: `Ước lượng ${a.estSec} giây (~${(a.estSec/60).toFixed(2)} phút < 3 phút).`
+    }
+  ];
+  const allOk = checks.every(c => c.ok);
+  document.getElementById("auditOverallBadge").innerHTML =
+    `<span class="badge ${allOk ? 'b-pass' : 'b-warn'}">${allOk ? 'ĐẠT 5/5 (0 SOFT-LOCK)' : 'CẦN KIỂM TRA'}</span>`;
+
+  document.getElementById("auditList").innerHTML = checks.map(c => `
+    <div class="audit-item">
+      <div><strong>${c.name}</strong><br><span style="color:var(--muted); font-size:12px;">${c.detail}</span></div>
+      <span class="badge ${c.ok ? 'b-pass' : 'b-warn'}">${c.ok ? 'PASS' : 'FAIL'}</span>
+    </div>
+  `).join("");
+
+  // 6. Auto Strategy / Walkthrough Generator
+  const steps = [];
+  if (a.goalType === "Mixed") {
+    steps.push(`<strong>Mục tiêu Hỗn hợp (Mixed):</strong> Hệ thống luôn ưu tiên trừ mục tiêu <strong>Hũ theo vị chỉ định</strong> trước rồi mới trừ <strong>Giỏ Tự do</strong>. Hãy gom ưu tiên vị mục tiêu để vừa hoàn thành chỉ tiêu màu vừa giải phóng ô bàn.`);
+  } else if (a.goalType === "Basket") {
+    steps.push(`<strong>Mục tiêu Tự do (Basket):</strong> Mọi Giỏ 6 hũ bất kỳ vị nào đều được tính. Ưu tiên đặt khay kề cạnh những khay đã có sẵn 3–4 hũ cùng vị để kích hoạt chuỗi nhảy gom nhanh nhất.`);
+  } else {
+    steps.push(`<strong>Mục tiêu Theo màu (Jars):</strong> Chỉ các vị hũ hiển thị trên thanh đơn hàng mới trừ mục tiêu. Hạn chế dồn các vị phụ chiếm hết góc bàn; chỉ đóng giỏ vị phụ khi cần mở hộp hoặc giải phóng chỗ trống.`);
+  }
+  if (a.C > 0) {
+    const coords = (lv.crateCells || []).map(p => `(${p.col},${p.row})`).join(", ");
+    steps.push(`<strong>Ưu tiên phá ${a.C} Hộp Quà 1 lớp tại ${coords}:</strong> Đóng gói 1 Giỏ Picnic ngay ô kề cạnh (trên/dưới/trái/phải) của hộp để mở rộng diện tích bàn 4×4 sớm nhất có thể.`);
+  }
+  if (a.R > 0) {
+    const coords = (lv.ribbonLockedCells || []).map(p => `(${p.col},${p.row})`).join(", ");
+    steps.push(`<strong>Giải cứu ${a.R} Khay Đậy Nắp Nơ tại ${coords}:</strong> Khay buộc nơ đang đóng băng hũ bên trong. Đóng 1 giỏ ở ô kề cạnh để cắt nơ — hũ bên trong sẽ lập tức tự nhảy gom giúp bạn tạo chuỗi Combo ngược.`);
+  }
+  if (a.S > 0) {
+    const fl = (lv.stampedCells && lv.stampedCells[0]) ? (FLAVOR_META[lv.stampedCells[0].requiredFlavor]?.vi || "") : "";
+    steps.push(`<strong>Kiểm soát tọa độ ${a.S} Ô Lát ${fl}:</strong> Đặt các khay chứa hũ ${fl} trực tiếp lên đúng ô có lát ${fl} và dồn hũ ${fl} từ ô xung quanh nhảy vào để đóng giỏ đúng tọa độ, tránh lãng phí hũ ${fl} ở ô thường.`);
+  }
+  if (a.D > 0) {
+    steps.push(`<strong>Hoạch định không gian cho Khay Đôi 2×1 (${Math.round(a.D*100)}%):</strong> Luôn chừa ít nhất 1–2 cặp ô trống xếp thẳng hàng dọc (trên–dưới) trên bàn, tránh đặt khay rải kiểu bàn cờ caro khiến bàn còn ô trống nhưng không thả được khay đôi.`);
+  }
+  const boosterAdvice = a.D >= 0.16 ? "Tray Swap (đổi vị trí 2 khay giải kẹt Khay Đôi)" : a.C >= 2 ? "Magic Broom (dọn 1 khay khi bàn chật do Hộp Quà)" : "Tray Shuffle (xáo kệ khi 3 khay chờ lệch màu mục tiêu)";
+  steps.push(`<strong>Gợi ý Booster &amp; Quản trị rủi ro:</strong> Với độ trộn MixChaos = ${a.M.toFixed(2)} (MatchBias ${matchBias}%), công cụ cứu thế phù hợp nhất là <strong>${boosterAdvice}</strong>. Nếu bàn xuống còn ≤ 3 ô trống, Mercy Rule 72% sẽ tự kích hoạt hỗ trợ ra màu khớp bàn.`);
+  document.getElementById("strategyList").innerHTML = steps.map(s => `<li>${s}</li>`).join("");
+
+  // 7. Interactive Visual Step-by-Step Solution Simulator
+  stopVisualAutoPlay();
+  visualSteps = buildVisualSolution(lv, a);
+  visualStepIdx = 0;
+  renderVisualSolver();
+}
+
+function cloneVisualState(crates, ribbons, presets, stamps) {
+  const presetsCopy = new Map();
+  for (const [k, v] of presets.entries()) {
+    presetsCopy.set(k, { col: v.col, row: v.row, jars: [...(v.jars || [])] });
+  }
+  return {
+    crates: new Set(crates),
+    ribbons: new Set(ribbons),
+    presets: presetsCopy,
+    stamps: new Map(stamps)
+  };
+}
+
+function cloneGoalsSnapshot(goals, deltas) {
+  return goals.map((g, i) => ({
+    kind: g.kind,
+    flavor: g.flavor,
+    targetCount: g.targetCount,
+    remaining: g.remaining,
+    delta: deltas ? (deltas[i] || 0) : 0
+  }));
+}
+
+function buildVisualSolution(lv, a) {
+  const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+  const flavors = (lv.allowedFlavors && lv.allowedFlavors.length) ? lv.allowedFlavors : ["Strawberry", "Orange", "Kiwi"];
+  const crates = new Set(a.crateSet);
+  const ribbons = new Set(a.ribbonSet);
+  const stamps = new Map(a.stampMap);
+  const presets = new Map();
+  for (const [k, v] of a.presetMap.entries()) {
+    presets.set(k, { col: v.col, row: v.row, jars: [...(v.jars || [])] });
+  }
+  const goals = (lv.orderGoals || []).map(g => ({
+    kind: String(g.kind || "PicnicBaskets"),
+    flavor: g.flavor || "None",
+    targetCount: Number(g.targetCount || 0),
+    remaining: Number(g.targetCount || 0)
+  }));
+
+  const steps = [];
+  const totalRemainingAll = () => goals.reduce((s, g) => s + Math.max(0, g.remaining), 0);
+  const remainingBasketType = () => goals.reduce((s, g) => s + ((g.kind === "PicnicBaskets" || g.kind === "FlavorJars") ? Math.max(0, g.remaining) : 0), 0);
+
+  let freeFlavorCursor = 0;
+  const pickPreferredFlavor = (fallback) => {
+    if (fallback && flavors.includes(fallback)) return fallback;
+    let best = null, bestRem = 0;
+    for (const g of goals) {
+      if (g.kind === "FlavorJars" && g.remaining > bestRem && flavors.includes(g.flavor)) {
+        best = g.flavor; bestRem = g.remaining;
+      }
+    }
+    if (best) return best;
+    for (const g of goals) {
+      if (g.kind === "StampedTiles" && g.remaining > 0 && flavors.includes(g.flavor)) return g.flavor;
+    }
+    // Check preset dominant flavor, or rotate smoothly across allowedFlavors
+    const counts = {};
+    let totalPresetJars = 0;
+    for (const tr of presets.values()) {
+      for (const fl of (tr.jars || [])) { counts[fl] = (counts[fl] || 0) + 1; totalPresetJars++; }
+    }
+    if (totalPresetJars > 0) {
+      let dom = flavors[0], domC = -1;
+      for (const fl of flavors) {
+        if ((counts[fl] || 0) > domC) { dom = fl; domC = counts[fl] || 0; }
+      }
+      return dom;
+    }
+    const picked = flavors[freeFlavorCursor % flavors.length];
+    freeFlavorCursor++;
+    return picked;
+  };
+
+  const deductGoalForPack = (flavor, cellKey, count = 1) => {
+    const deltas = goals.map(() => 0);
+    let harvested = false;
+    if (cellKey && stamps.has(cellKey) && stamps.get(cellKey) === flavor) {
+      stamps.delete(cellKey);
+      harvested = true;
+      for (let i = 0; i < goals.length; i++) {
+        if (goals[i].kind === "StampedTiles" && goals[i].flavor === flavor && goals[i].remaining > 0) {
+          goals[i].remaining = Math.max(0, goals[i].remaining - 1);
+          deltas[i] -= 1;
+          break;
+        }
+      }
+    }
+    for (let k = 0; k < count; k++) {
+      let deducted = false;
+      for (let i = 0; i < goals.length; i++) {
+        if (goals[i].kind === "FlavorJars" && goals[i].flavor === flavor && goals[i].remaining > 0) {
+          goals[i].remaining = Math.max(0, goals[i].remaining - 1);
+          deltas[i] -= 1;
+          deducted = true;
+          break;
+        }
+      }
+      if (!deducted) {
+        for (let i = 0; i < goals.length; i++) {
+          if (goals[i].kind === "PicnicBaskets" && goals[i].remaining > 0) {
+            goals[i].remaining = Math.max(0, goals[i].remaining - 1);
+            deltas[i] -= 1;
+            deducted = true;
+            break;
+          }
+        }
+      }
+    }
+    return { deltas, harvested };
+  };
+
+  // Step 0: Initial state (mark isolated soft-lock cells if any)
+  const initHighlights = {};
+  const isolatedKeys = [];
+  for (const key of crates) {
+    const [c, r] = key.split(",").map(Number);
+    const openN = dirs.some(([dc, dr]) => {
+      const nc = c + dc, nr = r + dr;
+      return nc >= 0 && nc < 4 && nr >= 0 && nr < 4 && !crates.has(`${nc},${nr}`) && !ribbons.has(`${nc},${nr}`);
+    });
+    if (!openN) {
+      initHighlights[key] = { type: "softlock", label: "BỊ VÂY!" };
+      isolatedKeys.push(key);
+    }
+  }
+  for (const key of ribbons) {
+    const [c, r] = key.split(",").map(Number);
+    const openN = dirs.some(([dc, dr]) => {
+      const nc = c + dc, nr = r + dr;
+      return nc >= 0 && nc < 4 && nr >= 0 && nr < 4 && !crates.has(`${nc},${nr}`) && !ribbons.has(`${nc},${nr}`);
+    });
+    if (!openN) {
+      initHighlights[key] = { type: "softlock", label: "BỊ VÂY!" };
+      isolatedKeys.push(key);
+    }
+  }
+
+  steps.push({
+    code: "B0",
+    shortTitle: "Đầu màn",
+    headline: `Trạng thái khởi đầu — ${lv.titleVi || ("Level " + (lv.levelNumber || "Custom"))}`,
+    detail: isolatedKeys.length > 0
+      ? `Phát hiện ${isolatedKeys.length} ô vật cản bị vây kín (viền đỏ) và ${a.freeCells}/16 ô trống. Cần ưu tiên phá hộp ngoài biên hoặc dùng Booster Magic Broom để mở đường.`
+      : `Bàn 4×4 mở đầu với ${a.freeCells}/16 ô trống, ${a.C} Hộp Quà, ${a.R} Khay Nơ, ${a.S} Ô Lát hoa quả và ${a.Beq} Giỏ tương đương cần hoàn thành.`,
+    tagType: isolatedKeys.length > 0 ? "rescue" : "init",
+    board: cloneVisualState(crates, ribbons, presets, stamps),
+    highlights: initHighlights,
+    goals: cloneGoalsSnapshot(goals)
+  });
+
+  // Special showcase for Level 6 (14 Strawberry preset trays + 2 empty center cells)
+  if (lv.levelNumber === 6 && presets.size >= 12) {
+    const fl = flavors[0] || "Strawberry";
+    const flVi = (FLAVOR_META[fl] || { vi: fl }).vi;
+    const h1 = { "1,1": { type: "pack", label: `ĐÓNG 6/6`, flavor: fl } };
+    const snap1 = cloneVisualState(crates, ribbons, presets, stamps);
+    snap1.presets.set("1,1", { col: 1, row: 1, jars: [fl, fl, fl, fl, fl, fl] });
+    const halfCount = Math.max(1, Math.ceil(remainingBasketType() / 2));
+    const { deltas: d1 } = deductGoalForPack(fl, "1,1", halfCount);
+    ["0,1","1,0","1,2","0,0","0,2","1,3"].forEach(k => presets.delete(k));
+    steps.push({
+      code: "B1",
+      shortTitle: "Nổ chuỗi trái",
+      headline: `Thả khay ${flVi} vào ô giữa (1,1) kích nổ chuỗi Combo 1 màu`,
+      detail: `Đặt 1 khay ${flVi} vào (1,1) giúp toàn bộ hũ ${flVi} ở nửa bàn trái nhảy dồn liên tiếp, đóng gói tức thì ${halfCount} Giỏ Picnic liên hoàn và giải phóng cả cánh trái.`,
+      tagType: "pack",
+      board: snap1,
+      highlights: h1,
+      goals: cloneGoalsSnapshot(goals, d1)
+    });
+
+    const remLeft = Math.max(1, remainingBasketType());
+    const h2 = { "2,1": { type: "pack", label: `ĐÓNG 6/6`, flavor: fl } };
+    const snap2 = cloneVisualState(crates, ribbons, presets, stamps);
+    snap2.presets.set("2,1", { col: 2, row: 1, jars: [fl, fl, fl, fl, fl, fl] });
+    const { deltas: d2 } = deductGoalForPack(fl, "2,1", remLeft);
+    presets.clear();
+    steps.push({
+      code: "B2",
+      shortTitle: "Quét chuỗi phải",
+      headline: `Thả tiếp vào (2,1) quét sạch nửa bàn phải`,
+      detail: `Hũ ${flVi} nửa bàn phải tự động nhảy gom dây chuyền, hoàn thành nốt ${remLeft} Giỏ còn lại chỉ trong vài giây xả hơi!`,
+      tagType: "pack",
+      board: snap2,
+      highlights: h2,
+      goals: cloneGoalsSnapshot(goals, d2)
+    });
+  } else {
+    let stepNum = 1;
+    let dominoShown = false;
+    let guard = 0;
+    const recentCells = [];
+
+    while ((totalRemainingAll() > 0 || crates.size > 0 || ribbons.size > 0) && guard < 18) {
+      guard++;
+
+      // Case 1: Clear Crates / Ribbons via best adjacent playable cell
+      if (crates.size > 0 || ribbons.size > 0) {
+        let bestCell = null, bestScore = -1;
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const k = `${c},${r}`;
+            if (crates.has(k) || ribbons.has(k)) continue;
+            let hitCrates = [], hitRibbons = [];
+            for (const [dc, dr] of dirs) {
+              const nk = `${c + dc},${r + dr}`;
+              if (crates.has(nk)) hitCrates.push(nk);
+              if (ribbons.has(nk)) hitRibbons.push(nk);
+            }
+            if (hitCrates.length + hitRibbons.length === 0) continue;
+            let score = hitCrates.length * 10 + hitRibbons.length * 9;
+            if (stamps.has(k)) score += 6;
+            if (presets.has(k)) score += 2;
+            if (score > bestScore) {
+              bestScore = score;
+              bestCell = { c, r, k, hitCrates, hitRibbons };
+            }
+          }
+        }
+
+        if (!bestCell) {
+          // Completely isolated blocker -> show Booster rescue step
+          const targetKey = crates.size > 0 ? [...crates][0] : [...ribbons][0];
+          const isC = crates.has(targetKey);
+          const snap = cloneVisualState(crates, ribbons, presets, stamps);
+          const hl = { [targetKey]: { type: "broom", label: "BROOM CỨU" } };
+          if (isC) crates.delete(targetKey); else ribbons.delete(targetKey);
+          steps.push({
+            code: `B${stepNum}`,
+            shortTitle: `Cứu (${targetKey})`,
+            headline: `Gỡ kẹt vật cản bị vây tại (${targetKey}) bằng Booster Magic Broom`,
+            detail: `Ô (${targetKey}) không có ô trống kề cạnh để đóng giỏ mở khóa (lỗi Soft-Lock trong cấu hình Sandbox). Dùng Magic Broom phá mở lối trước khi tiếp tục.`,
+            tagType: "rescue",
+            board: snap,
+            highlights: hl,
+            goals: cloneGoalsSnapshot(goals)
+          });
+          stepNum++;
+          continue;
+        }
+
+        const stampFl = stamps.get(bestCell.k);
+        const packFl = pickPreferredFlavor(stampFl);
+        const flVi = (FLAVOR_META[packFl] || { vi: packFl }).vi;
+        const snap = cloneVisualState(crates, ribbons, presets, stamps);
+        snap.presets.set(bestCell.k, { col: bestCell.c, row: bestCell.r, jars: [packFl, packFl, packFl, packFl, packFl, packFl] });
+
+        const hl = {
+          [bestCell.k]: {
+            type: stampFl === packFl ? "harvest-slice" : "pack",
+            label: stampFl === packFl ? "6/6 + LÁT ✓" : "ĐÓNG 6/6",
+            flavor: packFl
+          }
+        };
+        for (const ck of bestCell.hitCrates) hl[ck] = { type: "break-crate", label: "VỠ HỘP ✓" };
+        for (const rk of bestCell.hitRibbons) hl[rk] = { type: "unlock-ribbon", label: "MỞ NƠ ✓" };
+
+        const { deltas, harvested } = deductGoalForPack(packFl, bestCell.k, 1);
+        for (const ck of bestCell.hitCrates) crates.delete(ck);
+        for (const rk of bestCell.hitRibbons) ribbons.delete(rk);
+        presets.delete(bestCell.k);
+        recentCells.push(bestCell.k);
+
+        const effects = [];
+        if (bestCell.hitCrates.length) effects.push(`phá ${bestCell.hitCrates.length} Hộp Quà (${bestCell.hitCrates.map(x => `(${x})`).join(", ")})`);
+        if (bestCell.hitRibbons.length) effects.push(`cắt ${bestCell.hitRibbons.length} Khay Nơ (${bestCell.hitRibbons.map(x => `(${x})`).join(", ")})`);
+        if (harvested) effects.push(`thu luôn Lát ${flVi} tại (${bestCell.k})`);
+
+        steps.push({
+          code: `B${stepNum}`,
+          shortTitle: bestCell.hitCrates.length ? `Phá Hộp` : `Mở Nơ`,
+          headline: `Đóng Giỏ ${flVi} 6/6 tại (${bestCell.k}) để ${effects.join(" & ")}`,
+          detail: `Đặt khay có hũ ${flVi} vào ô (${bestCell.k}) và gom đủ 6 hũ từ các ô kề cạnh. Khi giỏ đóng gói, sóng giải tỏa lập tức ${effects.join(", ")}, mở rộng không gian bàn 4×4.`,
+          tagType: bestCell.hitCrates.length ? "crate" : "ribbon",
+          board: snap,
+          highlights: hl,
+          goals: cloneGoalsSnapshot(goals, deltas)
+        });
+        stepNum++;
+        if (totalRemainingAll() <= 0) break;
+        continue;
+      }
+
+      // Case 2: Harvest remaining Fruit Slices
+      const activeSliceGoals = goals.filter(g => g.kind === "StampedTiles" && g.remaining > 0);
+      if (stamps.size > 0 && activeSliceGoals.length > 0) {
+        const entry = [...stamps.entries()][0];
+        const [sKey, reqFl] = entry;
+        const [sc, sr] = sKey.split(",").map(Number);
+        const flVi = (FLAVOR_META[reqFl] || { vi: reqFl }).vi;
+
+        // If > 2 slices left and already have >= 4 steps, batch 2 slices visually in 1 step!
+        const batchEntries = [[sKey, reqFl]];
+        if (stamps.size >= 3 && stepNum >= 4) {
+          const allSt = [...stamps.entries()];
+          if (allSt[1] && allSt[1][1] === reqFl) batchEntries.push(allSt[1]);
+        }
+
+        const snap = cloneVisualState(crates, ribbons, presets, stamps);
+        const hl = {};
+        let combinedDeltas = goals.map(() => 0);
+        for (const [bk, bfl] of batchEntries) {
+          const [bc, br] = bk.split(",").map(Number);
+          snap.presets.set(bk, { col: bc, row: br, jars: [bfl, bfl, bfl, bfl, bfl, bfl] });
+          hl[bk] = { type: "harvest-slice", label: "THU LÁT ✓", flavor: bfl };
+          const { deltas } = deductGoalForPack(bfl, bk, 1);
+          combinedDeltas = combinedDeltas.map((v, i) => v + deltas[i]);
+          presets.delete(bk);
+        }
+
+        const coordsStr = batchEntries.map(([bk]) => `(${bk})`).join(" & ");
+        steps.push({
+          code: `B${stepNum}`,
+          shortTitle: `Thu Lát ${flVi}`,
+          headline: `Gom đủ 6 hũ ${flVi} đóng giỏ trực tiếp trên Ô Lát ${coordsStr}`,
+          detail: `Đặt khay chứa ${flVi} ngay lên tọa độ ${coordsStr} để hứng hũ ${flVi} từ các ô xung quanh nhảy vào. Đóng đủ 6/6 giúp thu hoạch Lát ${flVi} chuẩn xác và đồng thời trừ tiến độ đơn hàng.`,
+          tagType: "slice",
+          board: snap,
+          highlights: hl,
+          goals: cloneGoalsSnapshot(goals, combinedDeltas)
+        });
+        stepNum++;
+        continue;
+      }
+
+      // Case 3: Domino 2x1 vertical safe zone demonstration (once per Domino level)
+      if (a.D > 0 && !dominoShown && remainingBasketType() > 0) {
+        dominoShown = true;
+        let pair = null;
+        for (let r = 0; r < 3 && !pair; r++) {
+          for (let c = 0; c < 4 && !pair; c++) {
+            const k1 = `${c},${r}`, k2 = `${c},${r+1}`;
+            if (!crates.has(k1) && !ribbons.has(k1) && !crates.has(k2) && !ribbons.has(k2)) {
+              pair = { c, r, k1, k2 };
+            }
+          }
+        }
+        if (pair) {
+          const packFl = pickPreferredFlavor();
+          const secFl = flavors.find(f => f !== packFl) || packFl;
+          const flVi = (FLAVOR_META[packFl] || { vi: packFl }).vi;
+          const snap = cloneVisualState(crates, ribbons, presets, stamps);
+          snap.presets.set(pair.k1, { col: pair.c, row: pair.r, jars: [packFl, packFl, packFl, packFl, packFl, packFl] });
+          snap.presets.set(pair.k2, { col: pair.c, row: pair.r + 1, jars: [secFl, secFl] });
+          const hl = {
+            [pair.k1]: { type: "domino", label: "ĐÔI 2×1 · 6/6" },
+            [pair.k2]: { type: "domino", label: "KHAY DƯỚI" }
+          };
+          const { deltas } = deductGoalForPack(packFl, pair.k1, 1);
+          presets.delete(pair.k1);
+          steps.push({
+            code: `B${stepNum}`,
+            shortTitle: "Khay Đôi 2×1",
+            headline: `Giữ cặp ô dọc (${pair.k1})–(${pair.k2}) cho Khay Đôi 2×1 & đóng Giỏ ${flVi}`,
+            detail: `Màn này có tỷ lệ Khay Đôi Dọc ${Math.round(a.D*100)}%. Luôn chừa cột dọc 2 ô liền kề như (${pair.k1})+(${pair.k2}) để thả Domino an toàn — nửa trên gom đủ 6 hũ ${flVi} sẽ lập tức tách đôi và giải phóng ô trên.`,
+            tagType: "domino",
+            board: snap,
+            highlights: hl,
+            goals: cloneGoalsSnapshot(goals, deltas)
+          });
+          stepNum++;
+          continue;
+        }
+      }
+
+      // Case 4: Remaining FlavorJars or PicnicBaskets goals
+      const remGoals = goals.filter(g => (g.kind === "FlavorJars" || g.kind === "PicnicBaskets") && g.remaining > 0);
+      if (remGoals.length === 0) break;
+
+      const targetGoal = remGoals.find(g => g.kind === "FlavorJars") || remGoals[0];
+      const packFl = targetGoal.kind === "FlavorJars" ? targetGoal.flavor : pickPreferredFlavor();
+      const flVi = (FLAVOR_META[packFl] || { vi: packFl }).vi;
+
+      // Batch intelligently if many baskets remain so walkthrough stays crisp (<= 10 steps)
+      const batchCount = (targetGoal.remaining >= 3 && stepNum >= 4) ? Math.min(targetGoal.remaining, 3) : (targetGoal.remaining >= 2 && stepNum >= 6 ? 2 : 1);
+
+      // Pick 1 or 2 clean playable cells for visual highlight
+      const candidates = [];
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const k = `${c},${r}`;
+          if (crates.has(k) || ribbons.has(k)) continue;
+          const hasMatchPreset = presets.has(k) && (presets.get(k).jars || []).includes(packFl);
+          const recPenalty = recentCells.slice(-2).includes(k) ? -4 : 0;
+          const centerBonus = (c >= 1 && c <= 2 && r >= 1 && r <= 2) ? 3 : 0;
+          candidates.push({ c, r, k, score: (hasMatchPreset ? 8 : 0) + centerBonus + recPenalty });
+        }
+      }
+      candidates.sort((x, y) => y.score - x.score);
+      const chosen = candidates.slice(0, Math.min(batchCount, 2));
+      if (!chosen.length) break;
+
+      const snap = cloneVisualState(crates, ribbons, presets, stamps);
+      const hl = {};
+      for (const ch of chosen) {
+        snap.presets.set(ch.k, { col: ch.c, row: ch.r, jars: [packFl, packFl, packFl, packFl, packFl, packFl] });
+        hl[ch.k] = { type: "pack", label: batchCount > 1 ? `ĐÓNG ×${batchCount}` : "ĐÓNG 6/6", flavor: packFl };
+        presets.delete(ch.k);
+        recentCells.push(ch.k);
+      }
+      const { deltas } = deductGoalForPack(packFl, chosen[0].k, batchCount);
+      const coordsTxt = chosen.map(ch => `(${ch.k})`).join(" & ");
+      const goalModeNote = targetGoal.kind === "PicnicBaskets"
+        ? `Mục tiêu Tự do chấp nhận mọi vị — chọn gom nhanh vị ${flVi} tại ${coordsTxt}.`
+        : `Ưu tiên dồn hũ ${flVi} vào trung tâm ${coordsTxt} để đúng yêu cầu thanh đơn hàng.`;
+
+      steps.push({
+        code: `B${stepNum}`,
+        shortTitle: batchCount > 1 ? `${batchCount} Giỏ ${flVi}` : `Giỏ ${flVi}`,
+        headline: batchCount > 1
+          ? `Gom liên tiếp ${batchCount} Giỏ ${flVi} tại khu vực ${coordsTxt}`
+          : `Đóng Giỏ ${flVi} 6/6 tại ô ${coordsTxt}`,
+        detail: `${goalModeNote} Khi đủ 6 hũ ${flVi} trong 1 khay, giỏ tự đóng gói gửi lên quầy và giải phóng ô bàn cho lượt thả tiếp theo.`,
+        tagType: "pack",
+        board: snap,
+        highlights: hl,
+        goals: cloneGoalsSnapshot(goals, deltas)
+      });
+      stepNum++;
+    }
+  }
+
+  // Final WIN step
+  steps.push({
+    code: "WIN",
+    shortTitle: "Hoàn thành!",
+    headline: `HOÀN THÀNH 100% MÀN CHƠI — Thưởng +${lv.rewardCoins || 50} Xu!`,
+    detail: `Toàn bộ ${a.Beq} Giỏ mục tiêu${a.S > 0 ? ` và ${a.S} Lát hoa quả` : ""} đã hoàn tất, bàn 4×4 thông thoáng không dính Soft-Lock. Thời lượng chuẩn ước tính: ~${a.estSec} giây (${(a.estSec/60).toFixed(2)} phút).`,
+    tagType: "win",
+    board: { crates: new Set(), ribbons: new Set(), presets: new Map(), stamps: new Map() },
+    highlights: {},
+    goals: goals.map(g => ({ ...g, remaining: 0, delta: 0 }))
+  });
+
+  return steps;
+}
+
+function renderMiniBoardHtml(step) {
+  const b = step.board;
+  const hlMap = step.highlights || {};
+  let html = `<div class="vsolve-board-frame"><div class="vsolve-grid">`;
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const key = `${c},${r}`;
+      const isCrate = b.crates.has(key);
+      const isRibbon = b.ribbons.has(key);
+      const preset = b.presets.get(key);
+      const stampFl = b.stamps.get(key);
+      const hl = hlMap[key];
+
+      let cls = "vcell";
+      if (isCrate && !hl) cls += " has-crate";
+      if (hl) cls += ` hl-${hl.type}`;
+
+      let inner = `<span class="cell-coord">(${c},${r})</span>`;
+      if (isCrate) {
+        inner += `<div class="crate-tag">HỘP</div>`;
+      } else if (preset) {
+        const jars = preset.jars || [];
+        let dots = "";
+        for (let k = 0; k < 6; k++) {
+          if (k < jars.length) {
+            const fm = FLAVOR_META[jars[k]] || { color: "#ccc" };
+            dots += `<div class="jar-dot" style="background:${fm.color}"></div>`;
+          } else {
+            dots += `<div class="jar-dot jar-empty"></div>`;
+          }
+        }
+        inner += `<div class="tray-box">${dots}</div>`;
+      }
+      if (stampFl && (!hl || hl.type !== "harvest-slice")) {
+        const fm = FLAVOR_META[stampFl] || { vi: stampFl, color: "#444" };
+        inner += `<span class="slice-badge" style="background:${fm.color}">Lát</span>`;
+      }
+      if (isRibbon && (!hl || hl.type !== "unlock-ribbon")) {
+        inner += `<div class="ribbon-overlay"><span class="ribbon-pill">NƠ</span></div>`;
+      }
+      if (hl && hl.label) {
+        let tagCls = "vcell-action-tag";
+        if (hl.type === "break-crate") tagCls += " tag-crate";
+        else if (hl.type === "unlock-ribbon") tagCls += " tag-ribbon";
+        else if (hl.type === "harvest-slice") tagCls += " tag-slice";
+        else if (hl.type === "domino") tagCls += " tag-domino";
+        else if (hl.type === "softlock") tagCls += " tag-softlock";
+        else if (hl.type === "broom") tagCls += " tag-broom";
+        inner += `<div class="${tagCls}">${hl.label}</div>`;
+      }
+      html += `<div class="${cls}">${inner}</div>`;
+    }
+  }
+  html += `</div></div>`;
+  return html;
+}
+
+function renderVisualSolver() {
+  const wrap = document.getElementById("visualSolverWrap");
+  const toggleBtn = document.getElementById("btnToggleVisualSolve");
+  if (!wrap || !visualSteps.length) return;
+
+  wrap.classList.toggle("collapsed", !visualSolverOpen);
+  toggleBtn.textContent = visualSolverOpen ? "▼ Ẩn mô phỏng giải" : "▶ Hiện mô phỏng giải trực quan";
+
+  // Timeline pills
+  document.getElementById("vsolveTimeline").innerHTML = visualSteps.map((st, idx) => {
+    const extra = st.tagType === "win" ? " is-win" : st.tagType === "rescue" ? " is-rescue" : "";
+    return `<button class="vsolve-pill${extra}${idx === visualStepIdx ? ' active' : ''}" onclick="gotoVisualStep(${idx})">${st.code}: ${st.shortTitle}</button>`;
+  }).join("");
+
+  // Mode buttons
+  document.getElementById("vmodeSingle").classList.toggle("active", visualSolverViewMode === "single");
+  document.getElementById("vmodeGrid").classList.toggle("active", visualSolverViewMode === "grid");
+
+  const singleEl = document.getElementById("vsolveSingleStage");
+  const gridEl = document.getElementById("vsolveStoryboardGrid");
+
+  if (visualSolverViewMode === "single") {
+    singleEl.style.display = "grid";
+    gridEl.classList.remove("open");
+
+    const st = visualSteps[visualStepIdx];
+    const badgeCls = st.tagType === "win" ? " is-win" : st.tagType === "rescue" ? " is-rescue" : "";
+    const goalsHtml = (st.goals || []).map(g => {
+      const fm = FLAVOR_META[g.flavor] || FLAVOR_META.None;
+      const done = g.remaining <= 0;
+      const name = g.kind === "PicnicBaskets"
+        ? "Giỏ Tự do"
+        : g.kind === "StampedTiles"
+          ? `Lát ${fm.vi}`
+          : `Hũ ${fm.vi}`;
+      const deltaHtml = g.delta < 0 ? `<span class="vgoal-delta">${g.delta}</span>` : "";
+      return `<div class="vgoal-chip${done ? ' done' : ''}">
+        <span class="dot-swatch" style="background:${fm.color}"></span>
+        ${name}: ${done ? "0 ✓" : `${g.remaining}/${g.targetCount}`}${deltaHtml}
+      </div>`;
+    }).join("");
+
+    singleEl.innerHTML = `
+      <div>${renderMiniBoardHtml(st)}</div>
+      <div class="vsolve-info">
+        <span class="vsolve-step-badge${badgeCls}">Bước ${visualStepIdx} / ${visualSteps.length - 1} · ${st.code}</span>
+        <div class="vsolve-headline">${st.headline}</div>
+        <div class="vsolve-detail">${st.detail}</div>
+        <div class="vsolve-goals-title">Tiến độ Đơn Hàng sau bước này</div>
+        <div class="vsolve-goals">${goalsHtml}</div>
+      </div>
+    `;
+  } else {
+    singleEl.style.display = "none";
+    gridEl.classList.add("open");
+    gridEl.innerHTML = visualSteps.map((st, idx) => `
+      <div class="sb-card" onclick="visualSolverViewMode='single'; gotoVisualStep(${idx});">
+        <div class="sb-card-head">
+          <span>${st.code} · ${st.shortTitle}</span>
+          <span style="color:var(--muted); font-weight:600;">${idx}/${visualSteps.length - 1}</span>
+        </div>
+        ${renderMiniBoardHtml(st)}
+        <div class="sb-card-foot">${st.headline}</div>
+      </div>
+    `).join("");
+  }
+}
+
+function toggleVisualSolver() {
+  visualSolverOpen = !visualSolverOpen;
+  if (!visualSolverOpen) stopVisualAutoPlay();
+  renderVisualSolver();
+}
+
+function setVisualSolverMode(mode) {
+  visualSolverViewMode = mode;
+  if (mode === "grid") stopVisualAutoPlay();
+  renderVisualSolver();
+}
+
+function gotoVisualStep(idx) {
+  if (!visualSteps.length) return;
+  visualStepIdx = Math.max(0, Math.min(visualSteps.length - 1, idx));
+  renderVisualSolver();
+}
+
+function stepVisualSolve(delta) {
+  if (!visualSteps.length) return;
+  stopVisualAutoPlay();
+  visualStepIdx = (visualStepIdx + delta + visualSteps.length) % visualSteps.length;
+  renderVisualSolver();
+}
+
+function stopVisualAutoPlay() {
+  if (visualAutoTimer) {
+    clearInterval(visualAutoTimer);
+    visualAutoTimer = null;
+  }
+  const btn = document.getElementById("btnAutoPlaySolve");
+  if (btn) btn.textContent = "▶ Tự chạy";
+}
+
+function toggleVisualAutoPlay() {
+  if (visualAutoTimer) {
+    stopVisualAutoPlay();
+    return;
+  }
+  if (visualSolverViewMode !== "single") visualSolverViewMode = "single";
+  if (visualStepIdx >= visualSteps.length - 1) visualStepIdx = 0;
+  renderVisualSolver();
+  const btn = document.getElementById("btnAutoPlaySolve");
+  if (btn) btn.textContent = "⏸ Dừng chạy";
+  visualAutoTimer = setInterval(() => {
+    if (visualStepIdx >= visualSteps.length - 1) {
+      stopVisualAutoPlay();
+      return;
+    }
+    visualStepIdx++;
+    renderVisualSolver();
+  }, 1500);
+}
+
+function populateSelect() {
+  const sel = document.getElementById("levelSelect");
+  sel.innerHTML = loadedLevels.map((lv, idx) => {
+    const a = computeLevelAnalysis(lv);
+    return `<option value="${idx}">Lv ${String(lv.levelNumber || idx+1).padStart(2,'0')} · ${lv.difficultyTag || "Custom"} · DI ${a.di.toFixed(1)} · ${lv.titleVi || ""}</option>`;
+  }).join("");
+  sel.value = String(currentIdx);
+}
+
+function onSelectLevel() {
+  currentIdx = Number(document.getElementById("levelSelect").value) || 0;
+  if (currentMode === "analyzer" && loadedLevels[currentIdx]) {
+    renderLevel(loadedLevels[currentIdx]);
+  }
+}
+
+function stepLevel(delta) {
+  if (!loadedLevels.length) return;
+  currentIdx = (currentIdx + delta + loadedLevels.length) % loadedLevels.length;
+  document.getElementById("levelSelect").value = String(currentIdx);
+  switchMode("analyzer");
+  renderLevel(loadedLevels[currentIdx]);
+}
+
+function loadJsonObject(obj) {
+  showError("");
+  let arr = [];
+  if (Array.isArray(obj)) {
+    arr = obj;
+  } else if (obj && Array.isArray(obj.levels)) {
+    arr = obj.levels;
+  } else if (obj && typeof obj === "object" && (obj.orderGoals || obj.allowedFlavors || obj.levelNumber !== undefined)) {
+    arr = [obj];
+  } else {
+    showError("Định dạng JSON không hợp lệ! Cần file JamPackLevels.json (có mảng levels) hoặc 1 object level có orderGoals / allowedFlavors.");
+    return;
+  }
+  loadedLevels = arr;
+  currentIdx = 0;
+  populateSelect();
+  switchMode("analyzer");
+  renderLevel(loadedLevels[0]);
+}
+
+function loadBuiltIn50() {
+  loadJsonObject(BUILTIN_DATA);
+}
+
+function togglePasteBox() {
+  document.getElementById("pasteBox").classList.toggle("open");
+}
+
+function copyCurrentLevelJson() {
+  if (!loadedLevels[currentIdx]) return;
+  document.getElementById("jsonTextarea").value = JSON.stringify(loadedLevels[currentIdx], null, 2);
+}
+
+function parsePastedJson() {
+  try {
+    const raw = document.getElementById("jsonTextarea").value.trim();
+    if (!raw) { showError("Bạn chưa dán nội dung JSON nào."); return; }
+    const parsed = JSON.parse(raw);
+    loadJsonObject(parsed);
+    document.getElementById("pasteBox").classList.remove("open");
+  } catch (err) {
+    showError("Lỗi cú pháp JSON: " + err.message);
+  }
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+  document.getElementById("tabAnalyzer").classList.toggle("active", mode === "analyzer");
+  document.getElementById("tabSandbox").classList.toggle("active", mode === "sandbox");
+  document.getElementById("sandboxPanel").classList.toggle("open", mode === "sandbox");
+  if (mode === "sandbox") {
+    recalcSandbox();
+  } else if (loadedLevels[currentIdx]) {
+    renderLevel(loadedLevels[currentIdx]);
+  }
+}
+
+// =========================================================================
+// SANDBOX INTERACTIVE 4x4 BOARD EDITOR
+// =========================================================================
+const ALL_SANDBOX_FLAVORS = ["Strawberry", "Orange", "Kiwi", "Blueberry", "Grape", "Pineapple"];
+let sandboxBrush = "crate";
+let sandboxBoard = {
+  crates: new Set(["0,0", "3,0"]),
+  ribbons: new Set(),
+  stamps: new Map([["1,1", "Strawberry"], ["2,1", "Strawberry"]]),
+  presets: new Map()
+};
+
+function setSandboxBrush(brush) {
+  sandboxBrush = brush;
+  ["crate", "slice", "ribbon", "preset", "empty"].forEach(b => {
+    const el = document.getElementById("brush_" + b);
+    if (el) el.classList.toggle("active", b === brush);
+  });
+}
+
+function refreshSandboxSliceFlavorOptions() {
+  const sel = document.getElementById("sbSliceFlavor");
+  if (!sel) return;
+  const F = Number(document.getElementById("sbF").value) || 4;
+  const allowed = ALL_SANDBOX_FLAVORS.slice(0, F);
+  const prev = sel.value;
+  sel.innerHTML = allowed.map(fl => {
+    const fm = FLAVOR_META[fl] || { vi: fl };
+    return `<option value="${fl}">Vị: ${fm.vi}</option>`;
+  }).join("");
+  sel.value = allowed.includes(prev) ? prev : allowed[0];
+
+  // Ensure existing stamps & presets only use allowed flavors
+  for (const [k, fl] of sandboxBoard.stamps.entries()) {
+    if (!allowed.includes(fl)) sandboxBoard.stamps.set(k, allowed[0]);
+  }
+  for (const [k, jars] of sandboxBoard.presets.entries()) {
+    sandboxBoard.presets.set(k, jars.map(j => allowed.includes(j) ? j : allowed[0]));
+  }
+}
+
+function syncSlidersFromSandboxBoard() {
+  const cEl = document.getElementById("sbC");
+  const sEl = document.getElementById("sbS");
+  const rEl = document.getElementById("sbR");
+  if (sandboxBoard.crates.size > Number(cEl.max)) cEl.max = String(sandboxBoard.crates.size);
+  if (sandboxBoard.stamps.size > Number(sEl.max)) sEl.max = String(sandboxBoard.stamps.size);
+  if (sandboxBoard.ribbons.size > Number(rEl.max)) rEl.max = String(sandboxBoard.ribbons.size);
+  cEl.value = String(sandboxBoard.crates.size);
+  sEl.value = String(sandboxBoard.stamps.size);
+  rEl.value = String(sandboxBoard.ribbons.size);
+}
+
+function getAllBoardKeysOrdered(preferred) {
+  const out = [];
+  const seen = new Set();
+  for (const [c, r] of preferred) {
+    const k = `${c},${r}`;
+    if (!seen.has(k)) { seen.add(k); out.push(k); }
+  }
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const k = `${c},${r}`;
+      if (!seen.has(k)) { seen.add(k); out.push(k); }
+    }
+  }
+  return out;
+}
+
+function onSandboxCountSlider(kind) {
+  refreshSandboxSliceFlavorOptions();
+  const F = Number(document.getElementById("sbF").value) || 4;
+  const allowed = ALL_SANDBOX_FLAVORS.slice(0, F);
+  const sliceFl = document.getElementById("sbSliceFlavor")?.value || allowed[0];
+
+  if (kind === "C") {
+    const target = Number(document.getElementById("sbC").value);
+    const arr = [...sandboxBoard.crates];
+    while (arr.length > target) sandboxBoard.crates.delete(arr.pop());
+    if (sandboxBoard.crates.size < target) {
+      const pref = getAllBoardKeysOrdered([[0,0],[3,0],[0,3],[3,3],[1,0],[2,3],[1,1],[2,2]]);
+      for (const k of pref) {
+        if (sandboxBoard.crates.size >= target) break;
+        if (!sandboxBoard.crates.has(k) && !sandboxBoard.ribbons.has(k) && !sandboxBoard.stamps.has(k) && !sandboxBoard.presets.has(k)) {
+          sandboxBoard.crates.add(k);
+        }
+      }
+      // Fallback: overwrite empty-or-non-crate if needed
+      for (const k of pref) {
+        if (sandboxBoard.crates.size >= target) break;
+        if (!sandboxBoard.crates.has(k)) {
+          sandboxBoard.ribbons.delete(k);
+          sandboxBoard.stamps.delete(k);
+          sandboxBoard.presets.delete(k);
+          sandboxBoard.crates.add(k);
+        }
+      }
+    }
+  } else if (kind === "S") {
+    const target = Number(document.getElementById("sbS").value);
+    const keys = [...sandboxBoard.stamps.keys()];
+    while (keys.length > target) sandboxBoard.stamps.delete(keys.pop());
+    if (sandboxBoard.stamps.size < target) {
+      const pref = getAllBoardKeysOrdered([[1,1],[2,1],[1,2],[2,2],[2,0],[1,3],[0,1],[3,2]]);
+      for (const k of pref) {
+        if (sandboxBoard.stamps.size >= target) break;
+        if (!sandboxBoard.stamps.has(k) && !sandboxBoard.crates.has(k) && !sandboxBoard.ribbons.has(k)) {
+          sandboxBoard.stamps.set(k, sliceFl);
+        }
+      }
+    }
+  } else if (kind === "R") {
+    const target = Number(document.getElementById("sbR").value);
+    const arr = [...sandboxBoard.ribbons];
+    while (arr.length > target) {
+      const remK = arr.pop();
+      sandboxBoard.ribbons.delete(remK);
+      sandboxBoard.presets.delete(remK);
+    }
+    if (sandboxBoard.ribbons.size < target) {
+      const pref = getAllBoardKeysOrdered([[0,1],[3,2],[0,2],[3,1],[1,2],[2,1]]);
+      for (const k of pref) {
+        if (sandboxBoard.ribbons.size >= target) break;
+        if (!sandboxBoard.ribbons.has(k) && !sandboxBoard.crates.has(k)) {
+          sandboxBoard.ribbons.add(k);
+          if (!sandboxBoard.presets.has(k)) {
+            sandboxBoard.presets.set(k, [allowed[0], allowed[0], allowed[Math.min(1, F - 1)]]);
+          }
+        }
+      }
+    }
+  }
+  syncSlidersFromSandboxBoard();
+  recalcSandbox();
+}
+
+function onSandboxCellClick(col, row) {
+  if (currentMode !== "sandbox") return;
+  refreshSandboxSliceFlavorOptions();
+  const key = `${col},${row}`;
+  const F = Number(document.getElementById("sbF").value) || 4;
+  const allowed = ALL_SANDBOX_FLAVORS.slice(0, F);
+  const sliceFl = document.getElementById("sbSliceFlavor")?.value || allowed[0];
+
+  if (sandboxBrush === "empty") {
+    sandboxBoard.crates.delete(key);
+    sandboxBoard.ribbons.delete(key);
+    sandboxBoard.stamps.delete(key);
+    sandboxBoard.presets.delete(key);
+  } else if (sandboxBrush === "crate") {
+    if (sandboxBoard.crates.has(key)) {
+      sandboxBoard.crates.delete(key);
+    } else {
+      sandboxBoard.ribbons.delete(key);
+      sandboxBoard.stamps.delete(key);
+      sandboxBoard.presets.delete(key);
+      sandboxBoard.crates.add(key);
+    }
+  } else if (sandboxBrush === "slice") {
+    if (sandboxBoard.stamps.has(key) && sandboxBoard.stamps.get(key) === sliceFl) {
+      sandboxBoard.stamps.delete(key);
+    } else {
+      sandboxBoard.crates.delete(key);
+      sandboxBoard.stamps.set(key, sliceFl);
+    }
+  } else if (sandboxBrush === "ribbon") {
+    if (sandboxBoard.ribbons.has(key)) {
+      sandboxBoard.ribbons.delete(key);
+      sandboxBoard.presets.delete(key);
+    } else {
+      sandboxBoard.crates.delete(key);
+      sandboxBoard.ribbons.add(key);
+      sandboxBoard.presets.set(key, [allowed[0], allowed[0], allowed[Math.min(1, F - 1)]]);
+    }
+  } else if (sandboxBrush === "preset") {
+    if (sandboxBoard.presets.has(key) && !sandboxBoard.ribbons.has(key)) {
+      sandboxBoard.presets.delete(key);
+    } else {
+      sandboxBoard.crates.delete(key);
+      sandboxBoard.ribbons.delete(key);
+      sandboxBoard.presets.set(key, [allowed[0], allowed[0], allowed[Math.min(1, F - 1)]]);
+    }
+  }
+
+  syncSlidersFromSandboxBoard();
+  recalcSandbox();
+}
+
+function autoArrangeSandboxBoard() {
+  refreshSandboxSliceFlavorOptions();
+  const F = Number(document.getElementById("sbF").value) || 4;
+  const allowed = ALL_SANDBOX_FLAVORS.slice(0, F);
+  const sliceFl = document.getElementById("sbSliceFlavor")?.value || allowed[0];
+  const C = Number(document.getElementById("sbC").value);
+  const S = Number(document.getElementById("sbS").value);
+  const R = Number(document.getElementById("sbR").value);
+
+  sandboxBoard.crates.clear();
+  sandboxBoard.ribbons.clear();
+  sandboxBoard.stamps.clear();
+  sandboxBoard.presets.clear();
+
+  [[0,0],[3,0],[0,3],[3,3],[1,0],[2,3]].slice(0, C).forEach(([c,r]) => sandboxBoard.crates.add(`${c},${r}`));
+  [[0,1],[3,2],[0,2],[3,1]].slice(0, R).forEach(([c,r]) => {
+    const k = `${c},${r}`;
+    if (!sandboxBoard.crates.has(k)) {
+      sandboxBoard.ribbons.add(k);
+      sandboxBoard.presets.set(k, [allowed[0], allowed[0], allowed[Math.min(1, F - 1)]]);
+    }
+  });
+  [[1,1],[2,1],[1,2],[2,2],[2,0],[1,3]].slice(0, S).forEach(([c,r]) => {
+    const k = `${c},${r}`;
+    if (!sandboxBoard.crates.has(k) && !sandboxBoard.ribbons.has(k)) {
+      sandboxBoard.stamps.set(k, sliceFl);
+    }
+  });
+
+  syncSlidersFromSandboxBoard();
+  recalcSandbox();
+}
+
+function clearSandboxBoard() {
+  sandboxBoard.crates.clear();
+  sandboxBoard.ribbons.clear();
+  sandboxBoard.stamps.clear();
+  sandboxBoard.presets.clear();
+  syncSlidersFromSandboxBoard();
+  recalcSandbox();
+}
+
+function syncSandboxFromCurrent() {
+  const lv = loadedLevels[currentIdx];
+  if (!lv) return;
+  const a = computeLevelAnalysis(lv);
+  document.getElementById("sbF").value = a.F;
+  document.getElementById("sbBeq").value = Math.min(14, Math.max(1, a.Beq));
+  document.getElementById("sbG").value = a.goalType;
+  document.getElementById("sbD").value = Math.min(0.45, a.D);
+  document.getElementById("sbM").value = Math.min(0.95, a.M);
+
+  // Copy exact 4x4 board layout from the inspected level!
+  sandboxBoard.crates = new Set((lv.crateCells || []).map(p => `${p.col},${p.row}`));
+  sandboxBoard.ribbons = new Set((lv.ribbonLockedCells || []).map(p => `${p.col},${p.row}`));
+  sandboxBoard.stamps = new Map((lv.stampedCells || []).map(p => [`${p.col},${p.row}`, p.requiredFlavor || "Strawberry"]));
+  sandboxBoard.presets = new Map((lv.presetTrays || []).map(p => [`${p.col},${p.row}`, [...(p.jars || [])]]));
+
+  refreshSandboxSliceFlavorOptions();
+  if (lv.stampedCells && lv.stampedCells.length > 0) {
+    const sel = document.getElementById("sbSliceFlavor");
+    if (sel) sel.value = lv.stampedCells[0].requiredFlavor || sel.value;
+  }
+  syncSlidersFromSandboxBoard();
+  recalcSandbox();
+}
+
+function buildSandboxLevelObject() {
+  refreshSandboxSliceFlavorOptions();
+  const F = Number(document.getElementById("sbF").value);
+  const Beq = Number(document.getElementById("sbBeq").value);
+  const gType = document.getElementById("sbG").value;
+  const D = Number(document.getElementById("sbD").value);
+  const M = Number(document.getElementById("sbM").value);
+
+  const allowedFlavors = ALL_SANDBOX_FLAVORS.slice(0, F);
+
+  const crateCoords = [...sandboxBoard.crates].map(k => {
+    const [col, row] = k.split(",").map(Number);
+    return { col, row };
+  });
+  const ribbonCoords = [...sandboxBoard.ribbons].map(k => {
+    const [col, row] = k.split(",").map(Number);
+    return { col, row };
+  });
+  const stampCoords = [...sandboxBoard.stamps.entries()].map(([k, requiredFlavor]) => {
+    const [col, row] = k.split(",").map(Number);
+    return { col, row, requiredFlavor: allowedFlavors.includes(requiredFlavor) ? requiredFlavor : allowedFlavors[0] };
+  });
+  const presetTrays = [...sandboxBoard.presets.entries()].map(([k, jars]) => {
+    const [col, row] = k.split(",").map(Number);
+    return { col, row, jars: jars.map(j => allowedFlavors.includes(j) ? j : allowedFlavors[0]) };
+  });
+
+  // Group StampedTiles goals by flavor
+  const stampCounts = new Map();
+  for (const st of stampCoords) {
+    stampCounts.set(st.requiredFlavor, (stampCounts.get(st.requiredFlavor) || 0) + 1);
+  }
+  const primarySliceFl = stampCoords.length > 0 ? stampCoords[0].requiredFlavor : allowedFlavors[0];
+
+  const orderGoals = [];
+  if (gType === "Basket") {
+    orderGoals.push({ kind: "PicnicBaskets", flavor: "None", targetCount: Beq });
+  } else if (gType === "Mixed") {
+    const jCnt = Math.max(1, Math.min(3, Math.floor(Beq / 2)));
+    const bCnt = Math.max(1, Beq - jCnt);
+    orderGoals.push({ kind: "PicnicBaskets", flavor: "None", targetCount: bCnt });
+    orderGoals.push({ kind: "FlavorJars", flavor: primarySliceFl, targetCount: jCnt });
+  } else {
+    const nGoals = Math.min(3, Math.max(1, F >= 4 ? 2 : 1));
+    const orderedFl = [primarySliceFl, ...allowedFlavors.filter(f => f !== primarySliceFl)];
+    let rem = Beq;
+    for (let i = 0; i < nGoals; i++) {
+      const cnt = i === nGoals - 1 ? rem : Math.max(1, Math.round(rem / (nGoals - i)));
+      rem -= cnt;
+      if (cnt > 0) orderGoals.push({ kind: "FlavorJars", flavor: orderedFl[i % orderedFl.length], targetCount: cnt });
+    }
+  }
+  for (const [fl, cnt] of stampCounts.entries()) {
+    orderGoals.push({ kind: "StampedTiles", flavor: fl, targetCount: cnt });
+  }
+
+  const tempLv = {
+    levelNumber: 99,
+    titleVi: "Màn Thử Nghiệm Sandbox (Tự Xếp Bàn)",
+    difficultyTag: "Medium",
+    rewardCoins: 75,
+    allowedFlavors,
+    dominoChance: D,
+    mixChaos: M,
+    orderGoals,
+    crateCells: crateCoords,
+    stampedCells: stampCoords,
+    ribbonLockedCells: ribbonCoords,
+    presetTrays,
+    scriptedOpeningQueue: []
+  };
+  const a = computeLevelAnalysis(tempLv);
+  tempLv.difficultyTag = a.di >= 68 ? "SuperHard" : a.di >= 45 ? "Hard" : a.di >= 22 ? "Medium" : (gType === "Basket" && M <= 0.25 ? "Breather" : "Normal");
+  tempLv.rewardCoins = tempLv.difficultyTag === "SuperHard" ? 130 : tempLv.difficultyTag === "Hard" ? 90 : tempLv.difficultyTag === "Medium" ? 70 : 55;
+  return tempLv;
+}
+
+function recalcSandbox() {
+  document.getElementById("sbFVal").textContent = `${document.getElementById("sbF").value} vị`;
+  document.getElementById("sbBeqVal").textContent = `${document.getElementById("sbBeq").value} giỏ`;
+  const gVal = document.getElementById("sbG").value;
+  document.getElementById("sbGVal").textContent = gVal === "Basket" ? "Basket (0.0)" : gVal === "Mixed" ? "Mixed (+1.5)" : "Jars (+2.5)";
+  document.getElementById("sbDVal").textContent = `${Math.round(Number(document.getElementById("sbD").value)*100)}%`;
+  document.getElementById("sbCVal").textContent = `${document.getElementById("sbC").value} hộp`;
+  document.getElementById("sbSVal").textContent = `${document.getElementById("sbS").value} ô`;
+  document.getElementById("sbRVal").textContent = `${document.getElementById("sbR").value} khay`;
+  document.getElementById("sbMVal").textContent = Number(document.getElementById("sbM").value).toFixed(2);
+
+  const lv = buildSandboxLevelObject();
+  document.getElementById("sandboxJsonOut").textContent = JSON.stringify(lv, null, 2);
+  renderLevel(lv);
+}
+
+function downloadAll50Json() {
+  const blob = new Blob([JSON.stringify(BUILTIN_DATA, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "JamPackLevels.json";
+  a.click();
+}
+
+function downloadSandboxJson() {
+  const lv = buildSandboxLevelObject();
+  const blob = new Blob([JSON.stringify(lv, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `FruitJam_Sandbox_DI_${computeLevelAnalysis(lv).di.toFixed(1)}.json`;
+  a.click();
+}
+
+// File drag & drop + input handler
+const dz = document.getElementById("dropzone");
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+dz.addEventListener("drop", e => {
+  e.preventDefault();
+  dz.classList.remove("dragover");
+  const file = e.dataTransfer.files[0];
+  if (file) readJsonFile(file);
+});
+document.getElementById("fileInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (file) readJsonFile(file);
+});
+function readJsonFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      loadJsonObject(JSON.parse(reader.result));
+    } catch (err) {
+      showError("Không đọc được file JSON: " + err.message);
+    }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+// Boot immediately with built-in 50 levels!
+loadBuiltIn50();
+</script>
+</body>
+</html>
